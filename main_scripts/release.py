@@ -11,6 +11,7 @@ from pathlib import Path
 from .benchmark import benchmark
 from .evaluation import ROOT, load_runs, evaluate, write_csv, parse_log
 from .metric import ReliabilityMonitor
+from .historical import validate as validate_diagnostics
 
 DATA = ROOT / "data"
 SITE = ROOT / "docs"
@@ -31,6 +32,7 @@ def read_table(path):
 
 
 def validate_archive():
+    validate_diagnostics(ARCHIVE / "diagnostics")
     rows = read_table(ARCHIVE / "measurements.csv")
     runs = read_table(ARCHIVE / "runs.csv")
     sources = read_table(ARCHIVE / "sources.csv")
@@ -146,7 +148,7 @@ def verify():
         validate(math.isclose(report["control_p95_threshold"], expected["control_p95_threshold"]),
                  "calibration discrepancy")
         validate(traces(directory) == (SITE / "traces.js").read_text(encoding="utf8"), "page data")
-    print("Verified checksums, 8 historical simulations, 42 telemetry series, 720 synthetic runs and page data.")
+    print("Verified checksums, 8 historical simulations, 42 telemetry series, historical diagnostics, 720 synthetic runs and page data.")
 
 
 if __name__ == "__main__":

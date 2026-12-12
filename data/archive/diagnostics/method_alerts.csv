@@ -1,0 +1,641 @@
+method,fault_type,simulated_gpus,repetition,scheduled_step,first_alert_step,total_alerts,first_alert_timing
+R-Metric,GRADIENT_EXPLOSION,64,0,2500,300,23,before
+R-Metric,GRADIENT_EXPLOSION,64,1,2500,500,21,before
+R-Metric,GRADIENT_EXPLOSION,64,2,2500,400,22,before
+R-Metric,GRADIENT_EXPLOSION,64,3,2500,300,23,before
+R-Metric,GRADIENT_EXPLOSION,64,4,2500,500,21,before
+R-Metric,GRADIENT_EXPLOSION,64,5,2500,500,21,before
+R-Metric,GRADIENT_EXPLOSION,64,6,2500,500,21,before
+R-Metric,GRADIENT_EXPLOSION,64,7,2500,400,22,before
+R-Metric,GRADIENT_EXPLOSION,64,8,2500,500,21,before
+R-Metric,GRADIENT_EXPLOSION,64,9,2500,400,22,before
+Loss Spike (3σ),GRADIENT_EXPLOSION,64,0,2500,,0,none
+Loss Spike (3σ),GRADIENT_EXPLOSION,64,1,2500,,0,none
+Loss Spike (3σ),GRADIENT_EXPLOSION,64,2,2500,,0,none
+Loss Spike (3σ),GRADIENT_EXPLOSION,64,3,2500,,0,none
+Loss Spike (3σ),GRADIENT_EXPLOSION,64,4,2500,,0,none
+Loss Spike (3σ),GRADIENT_EXPLOSION,64,5,2500,,0,none
+Loss Spike (3σ),GRADIENT_EXPLOSION,64,6,2500,,0,none
+Loss Spike (3σ),GRADIENT_EXPLOSION,64,7,2500,,0,none
+Loss Spike (3σ),GRADIENT_EXPLOSION,64,8,2500,,0,none
+Loss Spike (3σ),GRADIENT_EXPLOSION,64,9,2500,,0,none
+Grad Norm,GRADIENT_EXPLOSION,64,0,2500,2500,22,at_or_after
+Grad Norm,GRADIENT_EXPLOSION,64,1,2500,2500,22,at_or_after
+Grad Norm,GRADIENT_EXPLOSION,64,2,2500,2500,22,at_or_after
+Grad Norm,GRADIENT_EXPLOSION,64,3,2500,2500,22,at_or_after
+Grad Norm,GRADIENT_EXPLOSION,64,4,2500,2500,22,at_or_after
+Grad Norm,GRADIENT_EXPLOSION,64,5,2500,2500,22,at_or_after
+Grad Norm,GRADIENT_EXPLOSION,64,6,2500,2500,22,at_or_after
+Grad Norm,GRADIENT_EXPLOSION,64,7,2500,2500,22,at_or_after
+Grad Norm,GRADIENT_EXPLOSION,64,8,2500,2500,22,at_or_after
+Grad Norm,GRADIENT_EXPLOSION,64,9,2500,2500,22,at_or_after
+Combined Heuristic,GRADIENT_EXPLOSION,64,0,2500,2500,22,at_or_after
+Combined Heuristic,GRADIENT_EXPLOSION,64,1,2500,2500,22,at_or_after
+Combined Heuristic,GRADIENT_EXPLOSION,64,2,2500,2500,22,at_or_after
+Combined Heuristic,GRADIENT_EXPLOSION,64,3,2500,2500,22,at_or_after
+Combined Heuristic,GRADIENT_EXPLOSION,64,4,2500,2500,22,at_or_after
+Combined Heuristic,GRADIENT_EXPLOSION,64,5,2500,2500,22,at_or_after
+Combined Heuristic,GRADIENT_EXPLOSION,64,6,2500,2500,22,at_or_after
+Combined Heuristic,GRADIENT_EXPLOSION,64,7,2500,2500,22,at_or_after
+Combined Heuristic,GRADIENT_EXPLOSION,64,8,2500,2500,22,at_or_after
+Combined Heuristic,GRADIENT_EXPLOSION,64,9,2500,2500,22,at_or_after
+R-Metric,GRADIENT_EXPLOSION,128,0,2500,600,20,before
+R-Metric,GRADIENT_EXPLOSION,128,1,2500,600,20,before
+R-Metric,GRADIENT_EXPLOSION,128,2,2500,400,22,before
+R-Metric,GRADIENT_EXPLOSION,128,3,2500,400,22,before
+R-Metric,GRADIENT_EXPLOSION,128,4,2500,400,22,before
+R-Metric,GRADIENT_EXPLOSION,128,5,2500,500,21,before
+R-Metric,GRADIENT_EXPLOSION,128,6,2500,500,21,before
+R-Metric,GRADIENT_EXPLOSION,128,7,2500,300,23,before
+R-Metric,GRADIENT_EXPLOSION,128,8,2500,600,20,before
+R-Metric,GRADIENT_EXPLOSION,128,9,2500,500,21,before
+Loss Spike (3σ),GRADIENT_EXPLOSION,128,0,2500,,0,none
+Loss Spike (3σ),GRADIENT_EXPLOSION,128,1,2500,,0,none
+Loss Spike (3σ),GRADIENT_EXPLOSION,128,2,2500,,0,none
+Loss Spike (3σ),GRADIENT_EXPLOSION,128,3,2500,,0,none
+Loss Spike (3σ),GRADIENT_EXPLOSION,128,4,2500,,0,none
+Loss Spike (3σ),GRADIENT_EXPLOSION,128,5,2500,,0,none
+Loss Spike (3σ),GRADIENT_EXPLOSION,128,6,2500,,0,none
+Loss Spike (3σ),GRADIENT_EXPLOSION,128,7,2500,,0,none
+Loss Spike (3σ),GRADIENT_EXPLOSION,128,8,2500,,0,none
+Loss Spike (3σ),GRADIENT_EXPLOSION,128,9,2500,,0,none
+Grad Norm,GRADIENT_EXPLOSION,128,0,2500,2500,22,at_or_after
+Grad Norm,GRADIENT_EXPLOSION,128,1,2500,2500,22,at_or_after
+Grad Norm,GRADIENT_EXPLOSION,128,2,2500,2500,22,at_or_after
+Grad Norm,GRADIENT_EXPLOSION,128,3,2500,2500,22,at_or_after
+Grad Norm,GRADIENT_EXPLOSION,128,4,2500,2500,22,at_or_after
+Grad Norm,GRADIENT_EXPLOSION,128,5,2500,2500,22,at_or_after
+Grad Norm,GRADIENT_EXPLOSION,128,6,2500,2500,22,at_or_after
+Grad Norm,GRADIENT_EXPLOSION,128,7,2500,2500,22,at_or_after
+Grad Norm,GRADIENT_EXPLOSION,128,8,2500,2500,22,at_or_after
+Grad Norm,GRADIENT_EXPLOSION,128,9,2500,2500,22,at_or_after
+Combined Heuristic,GRADIENT_EXPLOSION,128,0,2500,2500,22,at_or_after
+Combined Heuristic,GRADIENT_EXPLOSION,128,1,2500,2500,22,at_or_after
+Combined Heuristic,GRADIENT_EXPLOSION,128,2,2500,2500,22,at_or_after
+Combined Heuristic,GRADIENT_EXPLOSION,128,3,2500,2500,22,at_or_after
+Combined Heuristic,GRADIENT_EXPLOSION,128,4,2500,2500,22,at_or_after
+Combined Heuristic,GRADIENT_EXPLOSION,128,5,2500,2500,22,at_or_after
+Combined Heuristic,GRADIENT_EXPLOSION,128,6,2500,2500,22,at_or_after
+Combined Heuristic,GRADIENT_EXPLOSION,128,7,2500,2500,22,at_or_after
+Combined Heuristic,GRADIENT_EXPLOSION,128,8,2500,2500,22,at_or_after
+Combined Heuristic,GRADIENT_EXPLOSION,128,9,2500,2500,22,at_or_after
+R-Metric,GRADIENT_EXPLOSION,256,0,2500,500,21,before
+R-Metric,GRADIENT_EXPLOSION,256,1,2500,600,20,before
+R-Metric,GRADIENT_EXPLOSION,256,2,2500,600,20,before
+R-Metric,GRADIENT_EXPLOSION,256,3,2500,500,21,before
+R-Metric,GRADIENT_EXPLOSION,256,4,2500,600,20,before
+R-Metric,GRADIENT_EXPLOSION,256,5,2500,500,21,before
+R-Metric,GRADIENT_EXPLOSION,256,6,2500,500,21,before
+R-Metric,GRADIENT_EXPLOSION,256,7,2500,500,21,before
+R-Metric,GRADIENT_EXPLOSION,256,8,2500,400,22,before
+R-Metric,GRADIENT_EXPLOSION,256,9,2500,400,22,before
+Loss Spike (3σ),GRADIENT_EXPLOSION,256,0,2500,,0,none
+Loss Spike (3σ),GRADIENT_EXPLOSION,256,1,2500,,0,none
+Loss Spike (3σ),GRADIENT_EXPLOSION,256,2,2500,,0,none
+Loss Spike (3σ),GRADIENT_EXPLOSION,256,3,2500,,0,none
+Loss Spike (3σ),GRADIENT_EXPLOSION,256,4,2500,,0,none
+Loss Spike (3σ),GRADIENT_EXPLOSION,256,5,2500,,0,none
+Loss Spike (3σ),GRADIENT_EXPLOSION,256,6,2500,,0,none
+Loss Spike (3σ),GRADIENT_EXPLOSION,256,7,2500,,0,none
+Loss Spike (3σ),GRADIENT_EXPLOSION,256,8,2500,,0,none
+Loss Spike (3σ),GRADIENT_EXPLOSION,256,9,2500,,0,none
+Grad Norm,GRADIENT_EXPLOSION,256,0,2500,2500,22,at_or_after
+Grad Norm,GRADIENT_EXPLOSION,256,1,2500,2500,22,at_or_after
+Grad Norm,GRADIENT_EXPLOSION,256,2,2500,2500,22,at_or_after
+Grad Norm,GRADIENT_EXPLOSION,256,3,2500,2500,22,at_or_after
+Grad Norm,GRADIENT_EXPLOSION,256,4,2500,2500,22,at_or_after
+Grad Norm,GRADIENT_EXPLOSION,256,5,2500,2500,22,at_or_after
+Grad Norm,GRADIENT_EXPLOSION,256,6,2500,2500,22,at_or_after
+Grad Norm,GRADIENT_EXPLOSION,256,7,2500,2500,22,at_or_after
+Grad Norm,GRADIENT_EXPLOSION,256,8,2500,2500,22,at_or_after
+Grad Norm,GRADIENT_EXPLOSION,256,9,2500,2500,22,at_or_after
+Combined Heuristic,GRADIENT_EXPLOSION,256,0,2500,2500,22,at_or_after
+Combined Heuristic,GRADIENT_EXPLOSION,256,1,2500,2500,22,at_or_after
+Combined Heuristic,GRADIENT_EXPLOSION,256,2,2500,2500,22,at_or_after
+Combined Heuristic,GRADIENT_EXPLOSION,256,3,2500,2500,22,at_or_after
+Combined Heuristic,GRADIENT_EXPLOSION,256,4,2500,2500,22,at_or_after
+Combined Heuristic,GRADIENT_EXPLOSION,256,5,2500,2500,22,at_or_after
+Combined Heuristic,GRADIENT_EXPLOSION,256,6,2500,2500,22,at_or_after
+Combined Heuristic,GRADIENT_EXPLOSION,256,7,2500,2500,22,at_or_after
+Combined Heuristic,GRADIENT_EXPLOSION,256,8,2500,2500,22,at_or_after
+Combined Heuristic,GRADIENT_EXPLOSION,256,9,2500,2500,22,at_or_after
+R-Metric,GRADIENT_EXPLOSION,512,0,2500,500,21,before
+R-Metric,GRADIENT_EXPLOSION,512,1,2500,500,21,before
+R-Metric,GRADIENT_EXPLOSION,512,2,2500,600,20,before
+R-Metric,GRADIENT_EXPLOSION,512,3,2500,500,21,before
+R-Metric,GRADIENT_EXPLOSION,512,4,2500,600,20,before
+R-Metric,GRADIENT_EXPLOSION,512,5,2500,700,19,before
+R-Metric,GRADIENT_EXPLOSION,512,6,2500,700,19,before
+R-Metric,GRADIENT_EXPLOSION,512,7,2500,600,20,before
+R-Metric,GRADIENT_EXPLOSION,512,8,2500,500,21,before
+R-Metric,GRADIENT_EXPLOSION,512,9,2500,300,23,before
+Loss Spike (3σ),GRADIENT_EXPLOSION,512,0,2500,,0,none
+Loss Spike (3σ),GRADIENT_EXPLOSION,512,1,2500,,0,none
+Loss Spike (3σ),GRADIENT_EXPLOSION,512,2,2500,,0,none
+Loss Spike (3σ),GRADIENT_EXPLOSION,512,3,2500,,0,none
+Loss Spike (3σ),GRADIENT_EXPLOSION,512,4,2500,,0,none
+Loss Spike (3σ),GRADIENT_EXPLOSION,512,5,2500,,0,none
+Loss Spike (3σ),GRADIENT_EXPLOSION,512,6,2500,,0,none
+Loss Spike (3σ),GRADIENT_EXPLOSION,512,7,2500,,0,none
+Loss Spike (3σ),GRADIENT_EXPLOSION,512,8,2500,,0,none
+Loss Spike (3σ),GRADIENT_EXPLOSION,512,9,2500,,0,none
+Grad Norm,GRADIENT_EXPLOSION,512,0,2500,2500,22,at_or_after
+Grad Norm,GRADIENT_EXPLOSION,512,1,2500,2500,22,at_or_after
+Grad Norm,GRADIENT_EXPLOSION,512,2,2500,2500,22,at_or_after
+Grad Norm,GRADIENT_EXPLOSION,512,3,2500,2500,22,at_or_after
+Grad Norm,GRADIENT_EXPLOSION,512,4,2500,2500,22,at_or_after
+Grad Norm,GRADIENT_EXPLOSION,512,5,2500,2500,22,at_or_after
+Grad Norm,GRADIENT_EXPLOSION,512,6,2500,2500,22,at_or_after
+Grad Norm,GRADIENT_EXPLOSION,512,7,2500,2500,22,at_or_after
+Grad Norm,GRADIENT_EXPLOSION,512,8,2500,2500,22,at_or_after
+Grad Norm,GRADIENT_EXPLOSION,512,9,2500,2500,22,at_or_after
+Combined Heuristic,GRADIENT_EXPLOSION,512,0,2500,2500,22,at_or_after
+Combined Heuristic,GRADIENT_EXPLOSION,512,1,2500,2500,22,at_or_after
+Combined Heuristic,GRADIENT_EXPLOSION,512,2,2500,2500,22,at_or_after
+Combined Heuristic,GRADIENT_EXPLOSION,512,3,2500,2500,22,at_or_after
+Combined Heuristic,GRADIENT_EXPLOSION,512,4,2500,2500,22,at_or_after
+Combined Heuristic,GRADIENT_EXPLOSION,512,5,2500,2500,22,at_or_after
+Combined Heuristic,GRADIENT_EXPLOSION,512,6,2500,2500,22,at_or_after
+Combined Heuristic,GRADIENT_EXPLOSION,512,7,2500,2500,22,at_or_after
+Combined Heuristic,GRADIENT_EXPLOSION,512,8,2500,2500,22,at_or_after
+Combined Heuristic,GRADIENT_EXPLOSION,512,9,2500,2500,22,at_or_after
+R-Metric,LR_SPIKE,64,0,2500,500,46,before
+R-Metric,LR_SPIKE,64,1,2500,500,46,before
+R-Metric,LR_SPIKE,64,2,2500,400,47,before
+R-Metric,LR_SPIKE,64,3,2500,500,46,before
+R-Metric,LR_SPIKE,64,4,2500,500,46,before
+R-Metric,LR_SPIKE,64,5,2500,500,46,before
+R-Metric,LR_SPIKE,64,6,2500,500,46,before
+R-Metric,LR_SPIKE,64,7,2500,600,45,before
+R-Metric,LR_SPIKE,64,8,2500,600,45,before
+R-Metric,LR_SPIKE,64,9,2500,400,47,before
+Loss Spike (3σ),LR_SPIKE,64,0,2500,,0,none
+Loss Spike (3σ),LR_SPIKE,64,1,2500,,0,none
+Loss Spike (3σ),LR_SPIKE,64,2,2500,,0,none
+Loss Spike (3σ),LR_SPIKE,64,3,2500,,0,none
+Loss Spike (3σ),LR_SPIKE,64,4,2500,,0,none
+Loss Spike (3σ),LR_SPIKE,64,5,2500,,0,none
+Loss Spike (3σ),LR_SPIKE,64,6,2500,,0,none
+Loss Spike (3σ),LR_SPIKE,64,7,2500,,0,none
+Loss Spike (3σ),LR_SPIKE,64,8,2500,,0,none
+Loss Spike (3σ),LR_SPIKE,64,9,2500,,0,none
+Grad Norm,LR_SPIKE,64,0,2500,,0,none
+Grad Norm,LR_SPIKE,64,1,2500,,0,none
+Grad Norm,LR_SPIKE,64,2,2500,,0,none
+Grad Norm,LR_SPIKE,64,3,2500,,0,none
+Grad Norm,LR_SPIKE,64,4,2500,,0,none
+Grad Norm,LR_SPIKE,64,5,2500,,0,none
+Grad Norm,LR_SPIKE,64,6,2500,,0,none
+Grad Norm,LR_SPIKE,64,7,2500,,0,none
+Grad Norm,LR_SPIKE,64,8,2500,,0,none
+Grad Norm,LR_SPIKE,64,9,2500,,0,none
+Combined Heuristic,LR_SPIKE,64,0,2500,,0,none
+Combined Heuristic,LR_SPIKE,64,1,2500,,0,none
+Combined Heuristic,LR_SPIKE,64,2,2500,,0,none
+Combined Heuristic,LR_SPIKE,64,3,2500,,0,none
+Combined Heuristic,LR_SPIKE,64,4,2500,,0,none
+Combined Heuristic,LR_SPIKE,64,5,2500,,0,none
+Combined Heuristic,LR_SPIKE,64,6,2500,,0,none
+Combined Heuristic,LR_SPIKE,64,7,2500,,0,none
+Combined Heuristic,LR_SPIKE,64,8,2500,,0,none
+Combined Heuristic,LR_SPIKE,64,9,2500,,0,none
+R-Metric,LR_SPIKE,128,0,2500,400,47,before
+R-Metric,LR_SPIKE,128,1,2500,500,46,before
+R-Metric,LR_SPIKE,128,2,2500,300,48,before
+R-Metric,LR_SPIKE,128,3,2500,500,46,before
+R-Metric,LR_SPIKE,128,4,2500,400,47,before
+R-Metric,LR_SPIKE,128,5,2500,500,46,before
+R-Metric,LR_SPIKE,128,6,2500,500,46,before
+R-Metric,LR_SPIKE,128,7,2500,500,46,before
+R-Metric,LR_SPIKE,128,8,2500,500,46,before
+R-Metric,LR_SPIKE,128,9,2500,300,48,before
+Loss Spike (3σ),LR_SPIKE,128,0,2500,,0,none
+Loss Spike (3σ),LR_SPIKE,128,1,2500,,0,none
+Loss Spike (3σ),LR_SPIKE,128,2,2500,,0,none
+Loss Spike (3σ),LR_SPIKE,128,3,2500,,0,none
+Loss Spike (3σ),LR_SPIKE,128,4,2500,,0,none
+Loss Spike (3σ),LR_SPIKE,128,5,2500,,0,none
+Loss Spike (3σ),LR_SPIKE,128,6,2500,,0,none
+Loss Spike (3σ),LR_SPIKE,128,7,2500,,0,none
+Loss Spike (3σ),LR_SPIKE,128,8,2500,,0,none
+Loss Spike (3σ),LR_SPIKE,128,9,2500,,0,none
+Grad Norm,LR_SPIKE,128,0,2500,,0,none
+Grad Norm,LR_SPIKE,128,1,2500,,0,none
+Grad Norm,LR_SPIKE,128,2,2500,,0,none
+Grad Norm,LR_SPIKE,128,3,2500,,0,none
+Grad Norm,LR_SPIKE,128,4,2500,,0,none
+Grad Norm,LR_SPIKE,128,5,2500,,0,none
+Grad Norm,LR_SPIKE,128,6,2500,,0,none
+Grad Norm,LR_SPIKE,128,7,2500,,0,none
+Grad Norm,LR_SPIKE,128,8,2500,,0,none
+Grad Norm,LR_SPIKE,128,9,2500,,0,none
+Combined Heuristic,LR_SPIKE,128,0,2500,,0,none
+Combined Heuristic,LR_SPIKE,128,1,2500,,0,none
+Combined Heuristic,LR_SPIKE,128,2,2500,,0,none
+Combined Heuristic,LR_SPIKE,128,3,2500,,0,none
+Combined Heuristic,LR_SPIKE,128,4,2500,,0,none
+Combined Heuristic,LR_SPIKE,128,5,2500,,0,none
+Combined Heuristic,LR_SPIKE,128,6,2500,,0,none
+Combined Heuristic,LR_SPIKE,128,7,2500,,0,none
+Combined Heuristic,LR_SPIKE,128,8,2500,,0,none
+Combined Heuristic,LR_SPIKE,128,9,2500,,0,none
+R-Metric,LR_SPIKE,256,0,2500,500,46,before
+R-Metric,LR_SPIKE,256,1,2500,500,46,before
+R-Metric,LR_SPIKE,256,2,2500,400,47,before
+R-Metric,LR_SPIKE,256,3,2500,600,45,before
+R-Metric,LR_SPIKE,256,4,2500,500,46,before
+R-Metric,LR_SPIKE,256,5,2500,600,45,before
+R-Metric,LR_SPIKE,256,6,2500,500,46,before
+R-Metric,LR_SPIKE,256,7,2500,500,46,before
+R-Metric,LR_SPIKE,256,8,2500,400,47,before
+R-Metric,LR_SPIKE,256,9,2500,500,46,before
+Loss Spike (3σ),LR_SPIKE,256,0,2500,,0,none
+Loss Spike (3σ),LR_SPIKE,256,1,2500,,0,none
+Loss Spike (3σ),LR_SPIKE,256,2,2500,,0,none
+Loss Spike (3σ),LR_SPIKE,256,3,2500,,0,none
+Loss Spike (3σ),LR_SPIKE,256,4,2500,,0,none
+Loss Spike (3σ),LR_SPIKE,256,5,2500,,0,none
+Loss Spike (3σ),LR_SPIKE,256,6,2500,,0,none
+Loss Spike (3σ),LR_SPIKE,256,7,2500,,0,none
+Loss Spike (3σ),LR_SPIKE,256,8,2500,,0,none
+Loss Spike (3σ),LR_SPIKE,256,9,2500,,0,none
+Grad Norm,LR_SPIKE,256,0,2500,,0,none
+Grad Norm,LR_SPIKE,256,1,2500,,0,none
+Grad Norm,LR_SPIKE,256,2,2500,,0,none
+Grad Norm,LR_SPIKE,256,3,2500,,0,none
+Grad Norm,LR_SPIKE,256,4,2500,,0,none
+Grad Norm,LR_SPIKE,256,5,2500,,0,none
+Grad Norm,LR_SPIKE,256,6,2500,,0,none
+Grad Norm,LR_SPIKE,256,7,2500,,0,none
+Grad Norm,LR_SPIKE,256,8,2500,,0,none
+Grad Norm,LR_SPIKE,256,9,2500,,0,none
+Combined Heuristic,LR_SPIKE,256,0,2500,,0,none
+Combined Heuristic,LR_SPIKE,256,1,2500,,0,none
+Combined Heuristic,LR_SPIKE,256,2,2500,,0,none
+Combined Heuristic,LR_SPIKE,256,3,2500,,0,none
+Combined Heuristic,LR_SPIKE,256,4,2500,,0,none
+Combined Heuristic,LR_SPIKE,256,5,2500,,0,none
+Combined Heuristic,LR_SPIKE,256,6,2500,,0,none
+Combined Heuristic,LR_SPIKE,256,7,2500,,0,none
+Combined Heuristic,LR_SPIKE,256,8,2500,,0,none
+Combined Heuristic,LR_SPIKE,256,9,2500,,0,none
+R-Metric,LR_SPIKE,512,0,2500,500,46,before
+R-Metric,LR_SPIKE,512,1,2500,500,46,before
+R-Metric,LR_SPIKE,512,2,2500,500,46,before
+R-Metric,LR_SPIKE,512,3,2500,600,45,before
+R-Metric,LR_SPIKE,512,4,2500,500,46,before
+R-Metric,LR_SPIKE,512,5,2500,500,46,before
+R-Metric,LR_SPIKE,512,6,2500,500,46,before
+R-Metric,LR_SPIKE,512,7,2500,600,45,before
+R-Metric,LR_SPIKE,512,8,2500,500,46,before
+R-Metric,LR_SPIKE,512,9,2500,600,45,before
+Loss Spike (3σ),LR_SPIKE,512,0,2500,,0,none
+Loss Spike (3σ),LR_SPIKE,512,1,2500,,0,none
+Loss Spike (3σ),LR_SPIKE,512,2,2500,,0,none
+Loss Spike (3σ),LR_SPIKE,512,3,2500,,0,none
+Loss Spike (3σ),LR_SPIKE,512,4,2500,,0,none
+Loss Spike (3σ),LR_SPIKE,512,5,2500,,0,none
+Loss Spike (3σ),LR_SPIKE,512,6,2500,,0,none
+Loss Spike (3σ),LR_SPIKE,512,7,2500,,0,none
+Loss Spike (3σ),LR_SPIKE,512,8,2500,,0,none
+Loss Spike (3σ),LR_SPIKE,512,9,2500,,0,none
+Grad Norm,LR_SPIKE,512,0,2500,,0,none
+Grad Norm,LR_SPIKE,512,1,2500,,0,none
+Grad Norm,LR_SPIKE,512,2,2500,,0,none
+Grad Norm,LR_SPIKE,512,3,2500,,0,none
+Grad Norm,LR_SPIKE,512,4,2500,,0,none
+Grad Norm,LR_SPIKE,512,5,2500,,0,none
+Grad Norm,LR_SPIKE,512,6,2500,,0,none
+Grad Norm,LR_SPIKE,512,7,2500,,0,none
+Grad Norm,LR_SPIKE,512,8,2500,,0,none
+Grad Norm,LR_SPIKE,512,9,2500,,0,none
+Combined Heuristic,LR_SPIKE,512,0,2500,,0,none
+Combined Heuristic,LR_SPIKE,512,1,2500,,0,none
+Combined Heuristic,LR_SPIKE,512,2,2500,,0,none
+Combined Heuristic,LR_SPIKE,512,3,2500,,0,none
+Combined Heuristic,LR_SPIKE,512,4,2500,,0,none
+Combined Heuristic,LR_SPIKE,512,5,2500,,0,none
+Combined Heuristic,LR_SPIKE,512,6,2500,,0,none
+Combined Heuristic,LR_SPIKE,512,7,2500,,0,none
+Combined Heuristic,LR_SPIKE,512,8,2500,,0,none
+Combined Heuristic,LR_SPIKE,512,9,2500,,0,none
+R-Metric,ROUTER_IMBALANCE,64,0,4000,400,77,before
+R-Metric,ROUTER_IMBALANCE,64,1,4000,400,77,before
+R-Metric,ROUTER_IMBALANCE,64,2,4000,500,76,before
+R-Metric,ROUTER_IMBALANCE,64,3,4000,500,76,before
+R-Metric,ROUTER_IMBALANCE,64,4,4000,500,76,before
+R-Metric,ROUTER_IMBALANCE,64,5,4000,400,77,before
+R-Metric,ROUTER_IMBALANCE,64,6,4000,500,76,before
+R-Metric,ROUTER_IMBALANCE,64,7,4000,500,76,before
+R-Metric,ROUTER_IMBALANCE,64,8,4000,500,76,before
+R-Metric,ROUTER_IMBALANCE,64,9,4000,500,76,before
+Loss Spike (3σ),ROUTER_IMBALANCE,64,0,4000,,0,none
+Loss Spike (3σ),ROUTER_IMBALANCE,64,1,4000,,0,none
+Loss Spike (3σ),ROUTER_IMBALANCE,64,2,4000,,0,none
+Loss Spike (3σ),ROUTER_IMBALANCE,64,3,4000,,0,none
+Loss Spike (3σ),ROUTER_IMBALANCE,64,4,4000,,0,none
+Loss Spike (3σ),ROUTER_IMBALANCE,64,5,4000,,0,none
+Loss Spike (3σ),ROUTER_IMBALANCE,64,6,4000,,0,none
+Loss Spike (3σ),ROUTER_IMBALANCE,64,7,4000,,0,none
+Loss Spike (3σ),ROUTER_IMBALANCE,64,8,4000,,0,none
+Loss Spike (3σ),ROUTER_IMBALANCE,64,9,4000,,0,none
+Grad Norm,ROUTER_IMBALANCE,64,0,4000,,0,none
+Grad Norm,ROUTER_IMBALANCE,64,1,4000,,0,none
+Grad Norm,ROUTER_IMBALANCE,64,2,4000,,0,none
+Grad Norm,ROUTER_IMBALANCE,64,3,4000,,0,none
+Grad Norm,ROUTER_IMBALANCE,64,4,4000,,0,none
+Grad Norm,ROUTER_IMBALANCE,64,5,4000,,0,none
+Grad Norm,ROUTER_IMBALANCE,64,6,4000,,0,none
+Grad Norm,ROUTER_IMBALANCE,64,7,4000,,0,none
+Grad Norm,ROUTER_IMBALANCE,64,8,4000,,0,none
+Grad Norm,ROUTER_IMBALANCE,64,9,4000,,0,none
+Combined Heuristic,ROUTER_IMBALANCE,64,0,4000,,0,none
+Combined Heuristic,ROUTER_IMBALANCE,64,1,4000,,0,none
+Combined Heuristic,ROUTER_IMBALANCE,64,2,4000,,0,none
+Combined Heuristic,ROUTER_IMBALANCE,64,3,4000,,0,none
+Combined Heuristic,ROUTER_IMBALANCE,64,4,4000,,0,none
+Combined Heuristic,ROUTER_IMBALANCE,64,5,4000,,0,none
+Combined Heuristic,ROUTER_IMBALANCE,64,6,4000,,0,none
+Combined Heuristic,ROUTER_IMBALANCE,64,7,4000,,0,none
+Combined Heuristic,ROUTER_IMBALANCE,64,8,4000,,0,none
+Combined Heuristic,ROUTER_IMBALANCE,64,9,4000,,0,none
+R-Metric,ROUTER_IMBALANCE,128,0,4000,600,75,before
+R-Metric,ROUTER_IMBALANCE,128,1,4000,500,76,before
+R-Metric,ROUTER_IMBALANCE,128,2,4000,500,76,before
+R-Metric,ROUTER_IMBALANCE,128,3,4000,500,76,before
+R-Metric,ROUTER_IMBALANCE,128,4,4000,500,76,before
+R-Metric,ROUTER_IMBALANCE,128,5,4000,600,75,before
+R-Metric,ROUTER_IMBALANCE,128,6,4000,600,75,before
+R-Metric,ROUTER_IMBALANCE,128,7,4000,400,77,before
+R-Metric,ROUTER_IMBALANCE,128,8,4000,500,76,before
+R-Metric,ROUTER_IMBALANCE,128,9,4000,500,76,before
+Loss Spike (3σ),ROUTER_IMBALANCE,128,0,4000,,0,none
+Loss Spike (3σ),ROUTER_IMBALANCE,128,1,4000,,0,none
+Loss Spike (3σ),ROUTER_IMBALANCE,128,2,4000,,0,none
+Loss Spike (3σ),ROUTER_IMBALANCE,128,3,4000,,0,none
+Loss Spike (3σ),ROUTER_IMBALANCE,128,4,4000,,0,none
+Loss Spike (3σ),ROUTER_IMBALANCE,128,5,4000,,0,none
+Loss Spike (3σ),ROUTER_IMBALANCE,128,6,4000,,0,none
+Loss Spike (3σ),ROUTER_IMBALANCE,128,7,4000,,0,none
+Loss Spike (3σ),ROUTER_IMBALANCE,128,8,4000,,0,none
+Loss Spike (3σ),ROUTER_IMBALANCE,128,9,4000,,0,none
+Grad Norm,ROUTER_IMBALANCE,128,0,4000,,0,none
+Grad Norm,ROUTER_IMBALANCE,128,1,4000,,0,none
+Grad Norm,ROUTER_IMBALANCE,128,2,4000,,0,none
+Grad Norm,ROUTER_IMBALANCE,128,3,4000,,0,none
+Grad Norm,ROUTER_IMBALANCE,128,4,4000,,0,none
+Grad Norm,ROUTER_IMBALANCE,128,5,4000,,0,none
+Grad Norm,ROUTER_IMBALANCE,128,6,4000,,0,none
+Grad Norm,ROUTER_IMBALANCE,128,7,4000,,0,none
+Grad Norm,ROUTER_IMBALANCE,128,8,4000,,0,none
+Grad Norm,ROUTER_IMBALANCE,128,9,4000,,0,none
+Combined Heuristic,ROUTER_IMBALANCE,128,0,4000,,0,none
+Combined Heuristic,ROUTER_IMBALANCE,128,1,4000,,0,none
+Combined Heuristic,ROUTER_IMBALANCE,128,2,4000,,0,none
+Combined Heuristic,ROUTER_IMBALANCE,128,3,4000,,0,none
+Combined Heuristic,ROUTER_IMBALANCE,128,4,4000,,0,none
+Combined Heuristic,ROUTER_IMBALANCE,128,5,4000,,0,none
+Combined Heuristic,ROUTER_IMBALANCE,128,6,4000,,0,none
+Combined Heuristic,ROUTER_IMBALANCE,128,7,4000,,0,none
+Combined Heuristic,ROUTER_IMBALANCE,128,8,4000,,0,none
+Combined Heuristic,ROUTER_IMBALANCE,128,9,4000,,0,none
+R-Metric,ROUTER_IMBALANCE,256,0,4000,500,76,before
+R-Metric,ROUTER_IMBALANCE,256,1,4000,400,77,before
+R-Metric,ROUTER_IMBALANCE,256,2,4000,400,77,before
+R-Metric,ROUTER_IMBALANCE,256,3,4000,400,77,before
+R-Metric,ROUTER_IMBALANCE,256,4,4000,500,76,before
+R-Metric,ROUTER_IMBALANCE,256,5,4000,500,76,before
+R-Metric,ROUTER_IMBALANCE,256,6,4000,600,75,before
+R-Metric,ROUTER_IMBALANCE,256,7,4000,500,76,before
+R-Metric,ROUTER_IMBALANCE,256,8,4000,500,76,before
+R-Metric,ROUTER_IMBALANCE,256,9,4000,400,77,before
+Loss Spike (3σ),ROUTER_IMBALANCE,256,0,4000,,0,none
+Loss Spike (3σ),ROUTER_IMBALANCE,256,1,4000,,0,none
+Loss Spike (3σ),ROUTER_IMBALANCE,256,2,4000,,0,none
+Loss Spike (3σ),ROUTER_IMBALANCE,256,3,4000,,0,none
+Loss Spike (3σ),ROUTER_IMBALANCE,256,4,4000,,0,none
+Loss Spike (3σ),ROUTER_IMBALANCE,256,5,4000,,0,none
+Loss Spike (3σ),ROUTER_IMBALANCE,256,6,4000,,0,none
+Loss Spike (3σ),ROUTER_IMBALANCE,256,7,4000,,0,none
+Loss Spike (3σ),ROUTER_IMBALANCE,256,8,4000,,0,none
+Loss Spike (3σ),ROUTER_IMBALANCE,256,9,4000,,0,none
+Grad Norm,ROUTER_IMBALANCE,256,0,4000,,0,none
+Grad Norm,ROUTER_IMBALANCE,256,1,4000,,0,none
+Grad Norm,ROUTER_IMBALANCE,256,2,4000,,0,none
+Grad Norm,ROUTER_IMBALANCE,256,3,4000,,0,none
+Grad Norm,ROUTER_IMBALANCE,256,4,4000,,0,none
+Grad Norm,ROUTER_IMBALANCE,256,5,4000,,0,none
+Grad Norm,ROUTER_IMBALANCE,256,6,4000,,0,none
+Grad Norm,ROUTER_IMBALANCE,256,7,4000,,0,none
+Grad Norm,ROUTER_IMBALANCE,256,8,4000,,0,none
+Grad Norm,ROUTER_IMBALANCE,256,9,4000,,0,none
+Combined Heuristic,ROUTER_IMBALANCE,256,0,4000,,0,none
+Combined Heuristic,ROUTER_IMBALANCE,256,1,4000,,0,none
+Combined Heuristic,ROUTER_IMBALANCE,256,2,4000,,0,none
+Combined Heuristic,ROUTER_IMBALANCE,256,3,4000,,0,none
+Combined Heuristic,ROUTER_IMBALANCE,256,4,4000,,0,none
+Combined Heuristic,ROUTER_IMBALANCE,256,5,4000,,0,none
+Combined Heuristic,ROUTER_IMBALANCE,256,6,4000,,0,none
+Combined Heuristic,ROUTER_IMBALANCE,256,7,4000,,0,none
+Combined Heuristic,ROUTER_IMBALANCE,256,8,4000,,0,none
+Combined Heuristic,ROUTER_IMBALANCE,256,9,4000,,0,none
+R-Metric,ROUTER_IMBALANCE,512,0,4000,500,76,before
+R-Metric,ROUTER_IMBALANCE,512,1,4000,500,76,before
+R-Metric,ROUTER_IMBALANCE,512,2,4000,500,76,before
+R-Metric,ROUTER_IMBALANCE,512,3,4000,500,76,before
+R-Metric,ROUTER_IMBALANCE,512,4,4000,600,75,before
+R-Metric,ROUTER_IMBALANCE,512,5,4000,500,76,before
+R-Metric,ROUTER_IMBALANCE,512,6,4000,500,76,before
+R-Metric,ROUTER_IMBALANCE,512,7,4000,400,76,before
+R-Metric,ROUTER_IMBALANCE,512,8,4000,600,75,before
+R-Metric,ROUTER_IMBALANCE,512,9,4000,500,76,before
+Loss Spike (3σ),ROUTER_IMBALANCE,512,0,4000,,0,none
+Loss Spike (3σ),ROUTER_IMBALANCE,512,1,4000,,0,none
+Loss Spike (3σ),ROUTER_IMBALANCE,512,2,4000,,0,none
+Loss Spike (3σ),ROUTER_IMBALANCE,512,3,4000,,0,none
+Loss Spike (3σ),ROUTER_IMBALANCE,512,4,4000,,0,none
+Loss Spike (3σ),ROUTER_IMBALANCE,512,5,4000,,0,none
+Loss Spike (3σ),ROUTER_IMBALANCE,512,6,4000,,0,none
+Loss Spike (3σ),ROUTER_IMBALANCE,512,7,4000,,0,none
+Loss Spike (3σ),ROUTER_IMBALANCE,512,8,4000,,0,none
+Loss Spike (3σ),ROUTER_IMBALANCE,512,9,4000,,0,none
+Grad Norm,ROUTER_IMBALANCE,512,0,4000,,0,none
+Grad Norm,ROUTER_IMBALANCE,512,1,4000,,0,none
+Grad Norm,ROUTER_IMBALANCE,512,2,4000,,0,none
+Grad Norm,ROUTER_IMBALANCE,512,3,4000,,0,none
+Grad Norm,ROUTER_IMBALANCE,512,4,4000,,0,none
+Grad Norm,ROUTER_IMBALANCE,512,5,4000,,0,none
+Grad Norm,ROUTER_IMBALANCE,512,6,4000,,0,none
+Grad Norm,ROUTER_IMBALANCE,512,7,4000,,0,none
+Grad Norm,ROUTER_IMBALANCE,512,8,4000,,0,none
+Grad Norm,ROUTER_IMBALANCE,512,9,4000,,0,none
+Combined Heuristic,ROUTER_IMBALANCE,512,0,4000,,0,none
+Combined Heuristic,ROUTER_IMBALANCE,512,1,4000,,0,none
+Combined Heuristic,ROUTER_IMBALANCE,512,2,4000,,0,none
+Combined Heuristic,ROUTER_IMBALANCE,512,3,4000,,0,none
+Combined Heuristic,ROUTER_IMBALANCE,512,4,4000,,0,none
+Combined Heuristic,ROUTER_IMBALANCE,512,5,4000,,0,none
+Combined Heuristic,ROUTER_IMBALANCE,512,6,4000,,0,none
+Combined Heuristic,ROUTER_IMBALANCE,512,7,4000,,0,none
+Combined Heuristic,ROUTER_IMBALANCE,512,8,4000,,0,none
+Combined Heuristic,ROUTER_IMBALANCE,512,9,4000,,0,none
+R-Metric,IO_BOTTLENECK,64,0,3000,300,58,before
+R-Metric,IO_BOTTLENECK,64,1,3000,400,57,before
+R-Metric,IO_BOTTLENECK,64,2,3000,500,56,before
+R-Metric,IO_BOTTLENECK,64,3,3000,500,56,before
+R-Metric,IO_BOTTLENECK,64,4,3000,600,55,before
+R-Metric,IO_BOTTLENECK,64,5,3000,500,56,before
+R-Metric,IO_BOTTLENECK,64,6,3000,500,56,before
+R-Metric,IO_BOTTLENECK,64,7,3000,400,57,before
+R-Metric,IO_BOTTLENECK,64,8,3000,400,56,before
+R-Metric,IO_BOTTLENECK,64,9,3000,500,56,before
+Loss Spike (3σ),IO_BOTTLENECK,64,0,3000,,0,none
+Loss Spike (3σ),IO_BOTTLENECK,64,1,3000,,0,none
+Loss Spike (3σ),IO_BOTTLENECK,64,2,3000,,0,none
+Loss Spike (3σ),IO_BOTTLENECK,64,3,3000,,0,none
+Loss Spike (3σ),IO_BOTTLENECK,64,4,3000,,0,none
+Loss Spike (3σ),IO_BOTTLENECK,64,5,3000,,0,none
+Loss Spike (3σ),IO_BOTTLENECK,64,6,3000,,0,none
+Loss Spike (3σ),IO_BOTTLENECK,64,7,3000,,0,none
+Loss Spike (3σ),IO_BOTTLENECK,64,8,3000,,0,none
+Loss Spike (3σ),IO_BOTTLENECK,64,9,3000,,0,none
+Grad Norm,IO_BOTTLENECK,64,0,3000,,0,none
+Grad Norm,IO_BOTTLENECK,64,1,3000,,0,none
+Grad Norm,IO_BOTTLENECK,64,2,3000,,0,none
+Grad Norm,IO_BOTTLENECK,64,3,3000,,0,none
+Grad Norm,IO_BOTTLENECK,64,4,3000,,0,none
+Grad Norm,IO_BOTTLENECK,64,5,3000,,0,none
+Grad Norm,IO_BOTTLENECK,64,6,3000,,0,none
+Grad Norm,IO_BOTTLENECK,64,7,3000,,0,none
+Grad Norm,IO_BOTTLENECK,64,8,3000,,0,none
+Grad Norm,IO_BOTTLENECK,64,9,3000,,0,none
+Combined Heuristic,IO_BOTTLENECK,64,0,3000,,0,none
+Combined Heuristic,IO_BOTTLENECK,64,1,3000,,0,none
+Combined Heuristic,IO_BOTTLENECK,64,2,3000,,0,none
+Combined Heuristic,IO_BOTTLENECK,64,3,3000,,0,none
+Combined Heuristic,IO_BOTTLENECK,64,4,3000,,0,none
+Combined Heuristic,IO_BOTTLENECK,64,5,3000,,0,none
+Combined Heuristic,IO_BOTTLENECK,64,6,3000,,0,none
+Combined Heuristic,IO_BOTTLENECK,64,7,3000,,0,none
+Combined Heuristic,IO_BOTTLENECK,64,8,3000,,0,none
+Combined Heuristic,IO_BOTTLENECK,64,9,3000,,0,none
+R-Metric,IO_BOTTLENECK,128,0,3000,500,56,before
+R-Metric,IO_BOTTLENECK,128,1,3000,500,56,before
+R-Metric,IO_BOTTLENECK,128,2,3000,500,56,before
+R-Metric,IO_BOTTLENECK,128,3,3000,500,56,before
+R-Metric,IO_BOTTLENECK,128,4,3000,600,55,before
+R-Metric,IO_BOTTLENECK,128,5,3000,500,56,before
+R-Metric,IO_BOTTLENECK,128,6,3000,600,55,before
+R-Metric,IO_BOTTLENECK,128,7,3000,400,57,before
+R-Metric,IO_BOTTLENECK,128,8,3000,600,55,before
+R-Metric,IO_BOTTLENECK,128,9,3000,400,57,before
+Loss Spike (3σ),IO_BOTTLENECK,128,0,3000,,0,none
+Loss Spike (3σ),IO_BOTTLENECK,128,1,3000,,0,none
+Loss Spike (3σ),IO_BOTTLENECK,128,2,3000,,0,none
+Loss Spike (3σ),IO_BOTTLENECK,128,3,3000,,0,none
+Loss Spike (3σ),IO_BOTTLENECK,128,4,3000,,0,none
+Loss Spike (3σ),IO_BOTTLENECK,128,5,3000,,0,none
+Loss Spike (3σ),IO_BOTTLENECK,128,6,3000,,0,none
+Loss Spike (3σ),IO_BOTTLENECK,128,7,3000,,0,none
+Loss Spike (3σ),IO_BOTTLENECK,128,8,3000,,0,none
+Loss Spike (3σ),IO_BOTTLENECK,128,9,3000,,0,none
+Grad Norm,IO_BOTTLENECK,128,0,3000,,0,none
+Grad Norm,IO_BOTTLENECK,128,1,3000,,0,none
+Grad Norm,IO_BOTTLENECK,128,2,3000,,0,none
+Grad Norm,IO_BOTTLENECK,128,3,3000,,0,none
+Grad Norm,IO_BOTTLENECK,128,4,3000,,0,none
+Grad Norm,IO_BOTTLENECK,128,5,3000,,0,none
+Grad Norm,IO_BOTTLENECK,128,6,3000,,0,none
+Grad Norm,IO_BOTTLENECK,128,7,3000,,0,none
+Grad Norm,IO_BOTTLENECK,128,8,3000,,0,none
+Grad Norm,IO_BOTTLENECK,128,9,3000,,0,none
+Combined Heuristic,IO_BOTTLENECK,128,0,3000,,0,none
+Combined Heuristic,IO_BOTTLENECK,128,1,3000,,0,none
+Combined Heuristic,IO_BOTTLENECK,128,2,3000,,0,none
+Combined Heuristic,IO_BOTTLENECK,128,3,3000,,0,none
+Combined Heuristic,IO_BOTTLENECK,128,4,3000,,0,none
+Combined Heuristic,IO_BOTTLENECK,128,5,3000,,0,none
+Combined Heuristic,IO_BOTTLENECK,128,6,3000,,0,none
+Combined Heuristic,IO_BOTTLENECK,128,7,3000,,0,none
+Combined Heuristic,IO_BOTTLENECK,128,8,3000,,0,none
+Combined Heuristic,IO_BOTTLENECK,128,9,3000,,0,none
+R-Metric,IO_BOTTLENECK,256,0,3000,400,57,before
+R-Metric,IO_BOTTLENECK,256,1,3000,500,56,before
+R-Metric,IO_BOTTLENECK,256,2,3000,500,56,before
+R-Metric,IO_BOTTLENECK,256,3,3000,500,56,before
+R-Metric,IO_BOTTLENECK,256,4,3000,400,57,before
+R-Metric,IO_BOTTLENECK,256,5,3000,500,56,before
+R-Metric,IO_BOTTLENECK,256,6,3000,600,55,before
+R-Metric,IO_BOTTLENECK,256,7,3000,500,56,before
+R-Metric,IO_BOTTLENECK,256,8,3000,500,56,before
+R-Metric,IO_BOTTLENECK,256,9,3000,600,55,before
+Loss Spike (3σ),IO_BOTTLENECK,256,0,3000,,0,none
+Loss Spike (3σ),IO_BOTTLENECK,256,1,3000,,0,none
+Loss Spike (3σ),IO_BOTTLENECK,256,2,3000,,0,none
+Loss Spike (3σ),IO_BOTTLENECK,256,3,3000,,0,none
+Loss Spike (3σ),IO_BOTTLENECK,256,4,3000,,0,none
+Loss Spike (3σ),IO_BOTTLENECK,256,5,3000,,0,none
+Loss Spike (3σ),IO_BOTTLENECK,256,6,3000,,0,none
+Loss Spike (3σ),IO_BOTTLENECK,256,7,3000,,0,none
+Loss Spike (3σ),IO_BOTTLENECK,256,8,3000,,0,none
+Loss Spike (3σ),IO_BOTTLENECK,256,9,3000,,0,none
+Grad Norm,IO_BOTTLENECK,256,0,3000,,0,none
+Grad Norm,IO_BOTTLENECK,256,1,3000,,0,none
+Grad Norm,IO_BOTTLENECK,256,2,3000,,0,none
+Grad Norm,IO_BOTTLENECK,256,3,3000,,0,none
+Grad Norm,IO_BOTTLENECK,256,4,3000,,0,none
+Grad Norm,IO_BOTTLENECK,256,5,3000,,0,none
+Grad Norm,IO_BOTTLENECK,256,6,3000,,0,none
+Grad Norm,IO_BOTTLENECK,256,7,3000,,0,none
+Grad Norm,IO_BOTTLENECK,256,8,3000,,0,none
+Grad Norm,IO_BOTTLENECK,256,9,3000,,0,none
+Combined Heuristic,IO_BOTTLENECK,256,0,3000,,0,none
+Combined Heuristic,IO_BOTTLENECK,256,1,3000,,0,none
+Combined Heuristic,IO_BOTTLENECK,256,2,3000,,0,none
+Combined Heuristic,IO_BOTTLENECK,256,3,3000,,0,none
+Combined Heuristic,IO_BOTTLENECK,256,4,3000,,0,none
+Combined Heuristic,IO_BOTTLENECK,256,5,3000,,0,none
+Combined Heuristic,IO_BOTTLENECK,256,6,3000,,0,none
+Combined Heuristic,IO_BOTTLENECK,256,7,3000,,0,none
+Combined Heuristic,IO_BOTTLENECK,256,8,3000,,0,none
+Combined Heuristic,IO_BOTTLENECK,256,9,3000,,0,none
+R-Metric,IO_BOTTLENECK,512,0,3000,500,56,before
+R-Metric,IO_BOTTLENECK,512,1,3000,600,55,before
+R-Metric,IO_BOTTLENECK,512,2,3000,500,56,before
+R-Metric,IO_BOTTLENECK,512,3,3000,400,57,before
+R-Metric,IO_BOTTLENECK,512,4,3000,500,56,before
+R-Metric,IO_BOTTLENECK,512,5,3000,500,56,before
+R-Metric,IO_BOTTLENECK,512,6,3000,500,56,before
+R-Metric,IO_BOTTLENECK,512,7,3000,500,56,before
+R-Metric,IO_BOTTLENECK,512,8,3000,500,56,before
+R-Metric,IO_BOTTLENECK,512,9,3000,600,55,before
+Loss Spike (3σ),IO_BOTTLENECK,512,0,3000,,0,none
+Loss Spike (3σ),IO_BOTTLENECK,512,1,3000,,0,none
+Loss Spike (3σ),IO_BOTTLENECK,512,2,3000,,0,none
+Loss Spike (3σ),IO_BOTTLENECK,512,3,3000,,0,none
+Loss Spike (3σ),IO_BOTTLENECK,512,4,3000,,0,none
+Loss Spike (3σ),IO_BOTTLENECK,512,5,3000,,0,none
+Loss Spike (3σ),IO_BOTTLENECK,512,6,3000,,0,none
+Loss Spike (3σ),IO_BOTTLENECK,512,7,3000,,0,none
+Loss Spike (3σ),IO_BOTTLENECK,512,8,3000,,0,none
+Loss Spike (3σ),IO_BOTTLENECK,512,9,3000,,0,none
+Grad Norm,IO_BOTTLENECK,512,0,3000,,0,none
+Grad Norm,IO_BOTTLENECK,512,1,3000,,0,none
+Grad Norm,IO_BOTTLENECK,512,2,3000,,0,none
+Grad Norm,IO_BOTTLENECK,512,3,3000,,0,none
+Grad Norm,IO_BOTTLENECK,512,4,3000,,0,none
+Grad Norm,IO_BOTTLENECK,512,5,3000,,0,none
+Grad Norm,IO_BOTTLENECK,512,6,3000,,0,none
+Grad Norm,IO_BOTTLENECK,512,7,3000,,0,none
+Grad Norm,IO_BOTTLENECK,512,8,3000,,0,none
+Grad Norm,IO_BOTTLENECK,512,9,3000,,0,none
+Combined Heuristic,IO_BOTTLENECK,512,0,3000,,0,none
+Combined Heuristic,IO_BOTTLENECK,512,1,3000,,0,none
+Combined Heuristic,IO_BOTTLENECK,512,2,3000,,0,none
+Combined Heuristic,IO_BOTTLENECK,512,3,3000,,0,none
+Combined Heuristic,IO_BOTTLENECK,512,4,3000,,0,none
+Combined Heuristic,IO_BOTTLENECK,512,5,3000,,0,none
+Combined Heuristic,IO_BOTTLENECK,512,6,3000,,0,none
+Combined Heuristic,IO_BOTTLENECK,512,7,3000,,0,none
+Combined Heuristic,IO_BOTTLENECK,512,8,3000,,0,none
+Combined Heuristic,IO_BOTTLENECK,512,9,3000,,0,none

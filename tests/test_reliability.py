@@ -145,5 +145,11 @@ class DataTests(unittest.TestCase):
         self.assertEqual([r["lead_steps"] for r in rows if r["outcome"] == "TP"], [26])
         self.assertEqual([r["outcome"] for r in rows[:3]], ["FN", "FP", "FN"])
 
+    def test_diagnostic_timing(self):
+        from main_scripts.historical import validate
+        counts = validate(ROOT / "data/archive/diagnostics")
+        self.assertEqual(sum(counts.values()), 640)
+        self.assertEqual(counts["R-Metric", "before"], 160)
+
     def test_telemetry(self):
         self.assertEqual(validate_archive(), 1221)

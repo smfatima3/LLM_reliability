@@ -22,6 +22,18 @@ The source archive combined multiple revisions. `case-` and `scale-` IDs use a s
 
 Only allowlisted numeric signals and selected run metadata are exported from the JSON results. The five simulation logs retain original fields with line endings standardized. We omitted redundant CSVs, broken JSON, runs with missing or non-finite measurements, setup errors, config-only summaries and aggregates with no recoverable trace. The source hash is computed before conversion. The repository's `data/SHA256SUMS` covers packaged files.
 
+## Earlier diagnostics in the historical download
+
+The following records in `data/archive/diagnostics/` are separate from the 42-series export. They have no independent terminal labels and are excluded from all benchmark calculations.
+
+| File | Contents and limits |
+| --- | --- |
+| `qwen2_telemetry.csv` | 39 observations for a Qwen2-1.5B-Instruct configuration. The run log records completion, a first alert at 60, a scheduled learning-rate spike at 400 and a threshold of 0.60. Gradient norm and variance stay at zero. The weights are 0, 0.52 and 0.78. We used the intact CSV and log because the companion JSON is truncated. |
+| `qwen_early_scores.csv` | 39 observations from an earlier Qwen CSV. The source repeats training loss as validation loss. We kept only step, training loss and R. No verified model identifier or independent validation measurement is available in this file. |
+| `method_alerts.csv` | 640 rows from four methods × four simulated GPU counts × four fault types × ten repetitions. Each row retains the schedule, first alert if any, total alerts and timing relative to the scheduled step. No failure step was recorded. Source success labels and inferred lead times are excluded. |
+| `threshold_sweep.csv` | Seven reported aggregate pairs from an earlier supplement. At F1 0.986 the lower threshold is 0.55 in this file and 0.57 in the published Table 6. No missing row has been interpolated. |
+| `sources.csv` | Original filenames and SHA-256 values for these exports. |
+
 ## Synthetic benchmark v1
 
 `synthetic-v1.zip` contains `logs/`, `runs.csv`, `report.json`, this card and the data license. Run `python -m main_scripts.benchmark runs/full` in a fresh location to rebuild the 720 examples. Seed 193, 3 model labels × 6 scheduled scenarios × 40 repetitions. No LLM or GPU is being simulated at the level of weights or computation. A model label changes a loss scale. Scenarios change a loss curve, worker dispersion or hardware-event frequency. These assumptions are visible in `main_scripts/real_simulator.py`.

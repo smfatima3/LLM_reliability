@@ -17,6 +17,14 @@ Five additional historical simulations are available. The GPT-2 learning-rate sp
 
 Of 42 telemetry series with no confirmed crash, 36 record an initial alert. Every one of those initial alerts precedes the scheduled injection. We retain their measured scores and do not carry over the old lead-time labels. A separate CPU log shows that the requested model failed to load and the experiment used GPT-2. The old CPU figures and earlier instructions remain available in the linked base commit.
 
+## Earlier exports
+
+The [earlier threshold sweep](data/archive/diagnostics/threshold_sweep.csv) comes from a previous supplement. It contains seven threshold/F1 pairs. Six pairs agree exactly with [Appendix A.3, Table 6](https://aclanthology.org/2025.emnlp-industry.193.pdf#page=11). The earlier file lists 0.55 with F1 of 0.986, where the published table lists 0.57 with the same F1. The earlier summary also reports 72 failures across two fault types, precision 0.973, recall 1.000 and F1 0.986. Its 0.50 sweep row separately reports F1 0.973. The experiment versions cannot be equated without the source runs. The export preserves the earlier values and the reference implementation follows the published 0.57 default.
+
+The [comparison records](data/archive/diagnostics/method_alerts.csv) cover 160 scenario settings evaluated by four methods. All 160 first R-Metric alerts preceded the scheduled injection. The file has no terminal steps and cannot tell us whether a later alert preceded a failure. We omitted the old success, lead-time and F1 labels. These records support auditing the timing only.
+
+Two additional Qwen traces have 39 observations each. The Qwen2 trace has zero gradient norms throughout. The other trace used the same numeric series for training and validation loss. We include these separately so they cannot silently enter the benchmark.
+
 ## Reference implementation choices
 
 - **Signals.** Sections 3.2–3.3 and Algorithm 1 define the weights, the absolute validation drift, the percentile, exponential smoothing and sigmoid. We use population variance, a one-hour inclusive event window and the last 100 evaluations before the current sample. The first percentile is zero. Initial smoothing state is zero. The loss window grows to ten observations. The score is left unscaled.

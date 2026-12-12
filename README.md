@@ -2,7 +2,7 @@
 
 **Maryam Fatima · EMNLP 2025 Industry Track**
 
-[Paper (PDF)](https://aclanthology.org/2025.emnlp-industry.193.pdf) · [ACL Anthology](https://aclanthology.org/2025.emnlp-industry.193/) · [Project page source](docs/index.html) · [Data card](data/README.md) · [BibTeX](docs/citation.bib)
+[Paper (PDF)](https://aclanthology.org/2025.emnlp-industry.193.pdf) · [ACL Anthology](https://aclanthology.org/2025.emnlp-industry.193/) · [Interactive project page](https://smfatima3.github.io/LLM_reliability/) · [Data card](data/README.md) · [BibTeX](docs/citation.bib)
 
 R-Metric combines hardware events, gradient variance across workers and validation loss drift into a training-time score. This repository lets you monitor a stream of measurements, replay saved alerts and test how the alert threshold changes the number of missed failures and false alarms.
 
@@ -27,8 +27,10 @@ The first command runs the tests and skips the tiny-model check if optional pack
 
 | Download | Contents | Appropriate use |
 | --- | --- | --- |
-| [Historical archive](docs/archive.zip) | 8 simulation logs, 1,221 measurements across 42 case-study and scaling traces, plus a separate CPU example | Inspect earlier experiments, validate recorded scores and replay labeled examples |
-| [Synthetic benchmark v1](docs/synthetic-v1.zip) | 720 newly generated event logs, per-run CSV and evaluation JSON | Test scoring, alert timing, baseline comparisons and calibration locally |
+| [Historical archive](https://smfatima3.github.io/LLM_reliability/archive.zip) | 8 simulation logs, 1,221 measurements across 42 case-study and scaling traces, plus a separate CPU example | Inspect earlier experiments, validate recorded scores and replay labeled examples |
+| [Synthetic benchmark v1](https://smfatima3.github.io/LLM_reliability/synthetic-v1.zip) | 720 newly generated event logs, per-run CSV and evaluation JSON | Test scoring, alert timing, baseline comparisons and calibration locally |
+
+The archive also includes [two earlier Qwen traces, 640 method records and a threshold sweep](data/archive/diagnostics). These diagnostics have no independent terminal failure labels. Six rows of the historical sweep match Table 6 in the paper. The 0.986 row at threshold 0.55 in the earlier export appears at 0.57 in the publication. See the [comparison notes](REPRODUCIBILITY.md#earlier-exports).
 
 Both downloads include a data card and CC BY 4.0 terms. The [source manifest](data/archive/sources.csv) records the original file hashes for the newly curated archive. The [checksum list](data/SHA256SUMS) covers packaged data. The 42 telemetry traces lack a documented terminal failure. They carry **no inferred lead times**. See the [data card](data/README.md) for signal definitions, selection criteria and known limitations.
 

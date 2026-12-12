@@ -23,6 +23,8 @@ The core evaluation computes three consecutive loss increases, a loss spike abov
 
 The optional learned comparison expects two folders of synthetic logs with distinct seeds. The training folder must contain only successful controls. Isolation Forest uses validation loss with contamination 0.05. The LSTM predicts three standardized signals from ten previous observations with 16 hidden units and a 95th-percentile residual cutoff. VAR(3) uses least squares and a mean plus 2.5 standard deviations cutoff. No training window crosses a run boundary. Evaluation observations do not enter fitting. The initial unscored sequence prefix counts as inactive.
 
+The separate diagnostic export uses `python -m main_scripts.historical PATH_TO_ARCHIVE PREVIOUS_SUPPLEMENT_EXTRA runs/diagnostics`. The second input is the directory containing the earlier summary text. Verification of released files needs neither source folder.
+
 ## Rebuild the release assets
 
 ```sh
