@@ -1,0 +1,111 @@
+{
+  "origin": "synthetic-v1",
+  "all_runs": {
+    "r_metric": {
+      "runs": 720,
+      "tp": 200,
+      "fp": 470,
+      "tn": 0,
+      "fn": 50,
+      "precision": 0.29850746268656714,
+      "recall": 0.8,
+      "f1": 0.43478260869565216,
+      "fpr": 1.0,
+      "runs_with_pre_fault_alerts": 498,
+      "mean_lead_steps": 866.0
+    },
+    "slope": {
+      "runs": 720,
+      "tp": 250,
+      "fp": 91,
+      "tn": 379,
+      "fn": 0,
+      "precision": 0.7331378299120235,
+      "recall": 1.0,
+      "f1": 0.8460236886632826,
+      "fpr": 0.19361702127659575,
+      "runs_with_pre_fault_alerts": 0,
+      "mean_lead_steps": 779.2
+    },
+    "loss_spike": {
+      "runs": 720,
+      "tp": 250,
+      "fp": 81,
+      "tn": 389,
+      "fn": 0,
+      "precision": 0.7552870090634441,
+      "recall": 1.0,
+      "f1": 0.8605851979345955,
+      "fpr": 0.1723404255319149,
+      "runs_with_pre_fault_alerts": 0,
+      "mean_lead_steps": 912.0
+    },
+    "gradient": {
+      "runs": 720,
+      "tp": 63,
+      "fp": 64,
+      "tn": 406,
+      "fn": 187,
+      "precision": 0.49606299212598426,
+      "recall": 0.252,
+      "f1": 0.33421750663129973,
+      "fpr": 0.13617021276595745,
+      "runs_with_pre_fault_alerts": 0,
+      "mean_lead_steps": 623.8095238095239
+    },
+    "sigma_sq_norm": {
+      "runs": 720,
+      "tp": 250,
+      "fp": 193,
+      "tn": 277,
+      "fn": 0,
+      "precision": 0.5643340857787811,
+      "recall": 1.0,
+      "f1": 0.7215007215007215,
+      "fpr": 0.4106382978723404,
+      "runs_with_pre_fault_alerts": 39,
+      "mean_lead_steps": 793.6
+    },
+    "delta_l_norm": {
+      "runs": 720,
+      "tp": 220,
+      "fp": 470,
+      "tn": 0,
+      "fn": 30,
+      "precision": 0.3188405797101449,
+      "recall": 0.88,
+      "f1": 0.46808510638297873,
+      "fpr": 1.0,
+      "runs_with_pre_fault_alerts": 498,
+      "mean_lead_steps": 867.2727272727273
+    }
+  },
+  "n_calibration_controls": 116,
+  "control_p95_threshold": 0.9111767258443445,
+  "test_default": {
+    "runs": 360,
+    "tp": 97,
+    "fp": 229,
+    "tn": 0,
+    "fn": 34,
+    "precision": 0.29754601226993865,
+    "recall": 0.7404580152671756,
+    "f1": 0.424507658643326,
+    "fpr": 1.0,
+    "runs_with_pre_fault_alerts": 254,
+    "mean_lead_steps": 892.7835051546392
+  },
+  "test_control_p95": {
+    "runs": 360,
+    "tp": 131,
+    "fp": 48,
+    "tn": 181,
+    "fn": 0,
+    "precision": 0.7318435754189944,
+    "recall": 1.0,
+    "f1": 0.8451612903225807,
+    "fpr": 0.2096069868995633,
+    "runs_with_pre_fault_alerts": 15,
+    "mean_lead_steps": 694.6564885496183
+  }
+}

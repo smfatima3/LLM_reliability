@@ -1,113 +1,43 @@
-# run_qwen_case_study.py
-"""
-Simplified script to run Qwen case study with optimal settings
-"""
+"""Optional training example. Downloads weights and data only when explicitly run."""
+import argparse
 
-import os
-import torch
-from case_study import ExperimentConfig, CaseStudyTrainer
+if __package__:
+    from .case_study import ExperimentConfig, CaseStudyTrainer
+else:
+    from case_study import ExperimentConfig, CaseStudyTrainer
 
-def run_qwen_case_study(model_size="auto", custom_config=None):
-    """
-    Run Qwen case study with automatic configuration
-    
-    Args:
-        model_size: "auto", "0.5B", "1.5B", "7B"
-        custom_config: Optional custom configuration dictionary
-    """
-    # Auto-detect best model size based on available resources
-    if model_size == "auto":
-        if torch.cuda.is_available():
-            gpu_memory = torch.cuda.get_device_properties(0).total_memory / 1e9
-            if gpu_memory < 8:
-                model_size = "0.5B"
-            else:
-                model_size = "4B"
-        else:
-            model_size = "0.5B"  # CPU mode
-    
-    # Model configurations
-    model_configs = {
-        "0.5B": {
-            "model_name": "Qwen/Qwen2-0.5B-Instruct",
-            "batch_size": 4,
-            "gradient_accumulation_steps": 1,
-            "use_8bit": False,
-            "max_seq_length": 256
-        },
-        "4B": {
-            "model_name": "Qwen/Qwen3-4B",
-            "batch_size": 1,
-            "gradient_accumulation_steps": 4,
-            "use_8bit": True,
-            "max_seq_length": 512
-        }
-    }
-    
-    # Get configuration
-    base_config = model_configs[model_size]
-    
-    # Apply custom configuration if provided
-    if custom_config:
-        base_config.update(custom_config)
-    
-    # Create experiment configuration
-    config = ExperimentConfig(**base_config)
-    
-    print(f"\n🚀 Running Qwen {model_size} Case Study")
-    print(f"Model: {config.model_name}")
-    print(f"Effective batch size: {config.batch_size * config.gradient_accumulation_steps}")
-    
-    # Run experiment
-    trainer = CaseStudyTrainer(config)
+MODELS = {"0.5B": "Qwen/Qwen2.5-0.5B", "0.6B": "Qwen/Qwen3-0.6B",
+          "1.5B": "Qwen/Qwen2.5-1.5B", "4B": "Qwen/Qwen3-4B", "7B": "Qwen/Qwen2.5-7B"}
+
+
+def run_qwen_case_study(model_size="0.6B", custom_config=None):
+    cfg = ExperimentConfig(model_name=MODELS[model_size], **(custom_config or {}))
+    trainer = CaseStudyTrainer(cfg)
     trainer.train()
-    trainer.save_results()
-    
-    # Try to generate visualizations
-    try:
-        from visualization import create_case_study_visualizations
-        create_case_study_visualizations(config.output_path)
-        print("\n✅ Visualizations created successfully!")
-    except Exception as e:
-        print(f"\n⚠️ Could not create visualizations: {e}")
-    
-    print(f"\n✅ Case study completed!")
-    print(f"Results saved to: {config.output_path}")
-    
-    return config.output_path
+    summary = trainer.save_results()
+    print(summary)
+    if summary["failure_step"] is not None:
+        raise RuntimeError(f"training failed, see {cfg.output_path / 'summary.json'}")
+    return cfg.output_path
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--model-size", choices=MODELS, default="0.6B")
+    parser.add_argument("--max-steps", type=int, default=600)
+    parser.add_argument("--fault-step", type=int, help="default halfway, 0 disables injection")
+    parser.add_argument("--batch-size", type=int, default=1)
+    parser.add_argument("--eval-every", type=int, default=20)
+    parser.add_argument("--accumulation", type=int, default=1)
+    parser.add_argument("--output", default="case_study_results")
+    parser.add_argument("--device", choices=("auto", "cpu", "cuda"), default="auto")
+    args = parser.parse_args()
+    fault = max(1, args.max_steps // 2) if args.fault_step is None else args.fault_step
+    run_qwen_case_study(args.model_size, dict(
+        max_steps=args.max_steps, batch_size=args.batch_size, fault_injection_step=fault or None,
+        gradient_accumulation_steps=args.accumulation, eval_every_n_steps=args.eval_every,
+        device=args.device, output_dir=args.output))
 
 
 if __name__ == "__main__":
-    import argparse
-    
-    parser = argparse.ArgumentParser(description="Run Qwen case study")
-    parser.add_argument("--model-size", type=str, default="auto",
-                        choices=["auto", "0.5B", "1.5B", "7B"],
-                        help="Model size to use")
-    parser.add_argument("--max-steps", type=int, default=800,
-                        help="Maximum training steps")
-    parser.add_argument("--batch-size", type=int, default=None,
-                        help="Batch size (overrides default)")
-    parser.add_argument("--no-8bit", action="store_true",
-                        help="Disable 8-bit quantization")
-    
-    args = parser.parse_args()
-    
-    # Build custom config
-    custom_config = {
-        "max_steps": args.max_steps
-    }
-    
-    if args.batch_size:
-        custom_config["batch_size"] = args.batch_size
-    
-    if args.no_8bit:
-        custom_config["use_8bit"] = False
-    
-    # Set HF token if available
-    hf_token = os.environ.get("HF_TOKEN")
-    if hf_token:
-        custom_config["hf_token"] = hf_token
-    
-    # Run case study
-    run_qwen_case_study(args.model_size, custom_config)
+    main()

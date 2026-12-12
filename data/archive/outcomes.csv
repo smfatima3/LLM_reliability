@@ -1,0 +1,9 @@
+run_id,model,fault,injection_step,failure_step,method,threshold,first_alert,alerts,pre_fault_alerts,warning_step,lead_steps,outcome
+run_001_llama3_router_imbalance_failure,Llama-3-8B,ROUTER_IMBALANCE,2500,2500,r_metric,0.57,400,2,1,,,FN
+run_001_llama3_router_imbalance_success,Llama-3-8B,ROUTER_IMBALANCE,2500,,r_metric,0.57,300,1,1,,,FP
+run_002_gpt4_moe_expert_failure,GPT-4-MoE,EXPERT_FAILURE,3000,3000,r_metric,0.57,3000,1,0,,,FN
+final_paper_run,GPT-2,NODE_FAILURE,2500,,r_metric,0.57,,0,0,,,TN
+run_001_gpt-2_lr_spike_medium_rep1,GPT-2,LR_SPIKE,2500,2526,r_metric,0.55,300,2,1,2500,26,TP
+run_001_gpt2_node_failure,GPT-2,NODE_FAILURE,2500,,r_metric,0.65,,0,0,,,TN
+run_001_gpt2_node_failure_supplement,GPT-2,NODE_FAILURE,2500,,r_metric,0.57,400,1,1,,,FP
+run_002_bert_lr_spike,BERT,LR_SPIKE,3000,,r_metric,0.65,,0,0,,,TN

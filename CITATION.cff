@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite the paper and identify the archive or synthetic benchmark you used."
+title: "R-Metric for early warning of LLM training failures"
+authors:
+  - family-names: Fatima
+    given-names: Maryam
+repository-code: "https://github.com/smfatima3/LLM_reliability"
+license: Apache-2.0
+preferred-citation:
+  type: conference-paper
+  title: "A Proactive Reliability Metric for Detecting Failures in Language Model Training"
+  authors:
+    - family-names: Fatima
+      given-names: Maryam
+  collection-title: "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing: Industry Track"
+  year: 2025
+  start: 2897
+  end: 2913
+  url: "https://aclanthology.org/2025.emnlp-industry.193/"

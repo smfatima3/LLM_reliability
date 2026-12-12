@@ -1,59 +1,34 @@
-A Proactive Reliability Metric for Detecting Failures in Language Model Training
-This repository contains the source code and experimental scripts for the EMNLP 2025 Industry Track paper, "A Proactive Reliability Metric for Detecting Failures in Language Model Training." The project introduces and validates a dynamic reliability metric (R-Metric) for the early detection of failures in large language model training.
+# Working with the scripts
 
-Overview
-The goal of this work is to move beyond reactive fault tolerance (e.g., checkpointing) towards a proactive paradigm that can predict training instability before it becomes catastrophic. We introduce the R-Metric, a composite score that integrates signals from the hardware level (
-lambda), training dynamics (sigma^2), and model performance (
-DeltaL) to provide a holistic assessment of training health.
+Run the commands in the [root README](../README.md) from the repository root. `run_experiments.py` and `python -m main_scripts.real_simulator` share a deterministic simulator. `All_tables_generator.py` and `generate_all_results.py` are compatibility entry points for `python -m main_scripts.evaluation`. With no arguments they analyze the three public examples. Pass a directory of complete JSONL files to replay other runs. They no longer print hard-coded paper tables or hypothetical cost savings.
 
-This repository provides the scripts to:
+## Optional single-device training
 
-Run a systematic simulation study (720 runs) across modern architectures (Llama-3, Mistral, GPT-4-MoE) to validate the R-Metric's performance.
+For a full-length offline smoke test with the optional packages, run `python -m main_scripts.cpu_demo runs/paired`. This trains two identical, randomly initialized miniature Qwen3 models for 600 steps each on synthetic tokens. One receives a learning-rate spike at step 300, the other is a control. The check compares their pre-injection histories and verifies both the spike and recovery. It produces CSV, JSON and a plot in each run folder. These are software checks only.
 
-Analyze the results and generate all tables and figures presented in the paper.
+The following command downloads pretrained weights and a streamed subset of IMDb. It requires network access, sufficient memory for full-parameter AdamW and the [optional requirements](requirements.txt). The CPU integration test in the root README avoids those downloads. Use a new output directory for each experiment.
 
-Reproduce the real-world case study on a Qwen-2.5 3B model to demonstrate the metric's practical application.
+```sh
+python -m main_scripts.run_qwen_case_study --model-size 0.6B --max-steps 600 --fault-step 300 --eval-every 20 --accumulation 2 --output runs/qwen
+python -m main_scripts.visualization runs/qwen
+```
 
-Repository Structure
-simulator.py: The core simulation environment that models the LLM training process and can inject various faults.
+The trainer uses a held-out batch, masks padding labels, accumulates gradients, measures the gradient norm before clipping and applies a temporary learning-rate multiplier for 20 optimizer steps. Set `--fault-step 0` for a control. The scheduler recomputes the intended rate every step. Training writes `results.json`, `summary.json` and, when evaluations exist, `metrics.csv`. The plotting command writes `training_trace.png`. A non-finite loss or gradient, or training loss above 100, ends the run. Exceptions loading the requested model propagate. No alternate model is selected.
 
-run_modern_experiments.py: The main script to execute the full 720-run simulation study across all defined architectures and fault types.
+This example has one worker and no external hardware feed. Raw variance and the raw event rate are zero. Ties in the paper’s rank transformation can still give nonzero normalized contributions. A run with no terminal failure has no measurable lead. This example cannot reproduce a multi-GPU experiment. The older `results/` example lacks the full JSON required by the plotting command.
 
-generate_paper_tables.py: Analyzes the simulation logs to generate the final results tables (Table 1, 3, 4) for the paper, including the Isolation Forest baseline comparison.
+## Baselines
 
-generate_all_figures.py: Generates all figures (1-5) for the paper from simulation logs and conceptual designs.
+The core evaluation computes three consecutive loss increases, a loss spike above three standard deviations of the preceding ten losses, a maximum worker norm above 100 and two normalized component ablations. Each method uses only runs with its required columns. Compare the reported sample counts.
 
-run_case_study.py: The self-contained script to run the real-world validation case study using a Qwen-2.5 3B model and native PyTorch.
+The optional learned comparison expects two folders of synthetic logs with distinct seeds. The training folder must contain only successful controls. Isolation Forest uses validation loss with contamination 0.05. The LSTM predicts three standardized signals from ten previous observations with 16 hidden units and a 95th-percentile residual cutoff. VAR(3) uses least squares and a mean plus 2.5 standard deviations cutoff. No training window crosses a run boundary. Evaluation observations do not enter fitting. The initial unscored sequence prefix counts as inactive.
 
-replay_and_analyze_logs.py: A utility script to analyze historical or existing .jsonl log files and generate case study plots.
+## Rebuild the release assets
 
-logs_FULL_METRIC/: Directory containing log files from the simulation runs (sample provided).
+```sh
+python -m main_scripts.benchmark runs/rebuild
+python -m main_scripts.release --build runs/rebuild/logs
+python -m main_scripts.release
+```
 
-README.md: This file.
-
-requirements.txt: A list of all Python dependencies required to run the code.
-
-How to Reproduce Results
-To reproduce the findings in the paper, follow these steps in order:
-
-Step 1: Install Dependencies
-First, install all the required Python libraries from the requirements.txt file. It is recommended to use a virtual environment.
-
-pip install -r requirements.txt
-
-Note: The graphviz library also requires a system-level installation. On Debian/Ubuntu, run sudo apt-get install graphviz.
-
-Step 2: Run the Simulation Study
-Execute the main experiment script. This will generate the log files for all 720 runs and save them into subdirectories (e.g., logs_FULL_METRIC/).
-
-python real_simulator.py
-
-(This is a long-running process and will take a significant amount of time to complete.)
-
-Step 3: Generate Paper Tables
-Once the simulations are complete, run the analysis script to generate the performance tables from the logs.
-
-python All_tables_generator.py
-
-
-
+The build command replaces the generated ZIPs, page trace data, result tables and hash manifest in the checkout. The last command is read-only. To re-extract the historical data from the author's collection, use `python -m main_scripts.import_archive PATH_TO_ARCHIVE runs/reimport`. The original collection is not required to verify the distributed data. Review any changes to source files before using the export.

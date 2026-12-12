@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.gz binary
+*.png binary
+*.pdf binary
+*.zip binary
+*.jsonl text eol=lf
+*.csv text eol=lf
+*.log text eol=lf
