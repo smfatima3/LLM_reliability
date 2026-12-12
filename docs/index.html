@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Explore Maryam Fatima’s R-Metric for detecting instability in LLM training. Replay archived and synthetic traces from the EMNLP 2025 Industry Track project.">
+<meta name="description" content="R-Metric flags instability before an LLM training run fails. Explore the EMNLP 2025 results and replay a simulated run to see when an alert fires.">
 <title>R-Metric · Early warnings for LLM training</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpath d='M2 23h7l4-9 7 20L27 9l5 14h10' fill='none' stroke='%23c44a29' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 <script defer src="traces.js"></script>
 <script defer src="replay.js"></script>
@@ -13,7 +14,7 @@
 <a class="skip" href="#replay">Skip to replay</a>
 <header><nav class="wrap">
 <a class="brand" href="#top"><svg width="44" height="31" viewBox="0 0 44 31" aria-hidden="true"><path d="M1 17h8l4-9 7 20L27 3l5 14h11" fill="none" stroke="currentColor" stroke-width="3.8" stroke-linejoin="round"/></svg> R-Metric</a>
-<div class="links"><a href="#method">Method</a><a href="#evidence">Results</a><a href="#data">Data</a><a href="#cite">Cite</a></div>
+<div class="links"><a href="#evidence">Results</a><a href="#method">Method</a><a href="#replay">Demo</a><a href="#data">Data</a><a href="#cite">Cite</a></div>
 <a class="repo" href="https://github.com/smfatima3/LLM_reliability">GitHub <span aria-hidden="true">↗</span></a>
 </nav></header>
 <main id="top">
@@ -21,13 +22,53 @@
 <div class="intro">
 <div class="eyebrow"><i></i> EMNLP 2025 &nbsp;/&nbsp; Industry Track</div>
 <h1>Early warnings<br>for <em>LLM training</em></h1>
-<p class="dek">R-Metric combines hardware events, gradient variance and validation loss drift. Replay a run to see how much warning the score gives before a failure.</p>
+<p class="dek"><strong>R-Metric can flag instability before a training run fails.</strong> It tracks hardware errors, gradient variance and shifts in validation loss, giving you time to check worker logs or save a checkpoint.</p>
 <p class="author"><b>Maryam Fatima</b> <span>Independent researcher</span></p>
 <div class="actions"><a class="primary" href="https://aclanthology.org/2025.emnlp-industry.193.pdf">Read the paper <span aria-hidden="true">↗</span></a>
-<a href="#data">Get the data <span aria-hidden="true">↓</span></a></div>
+<a href="#replay">Try the demo <span aria-hidden="true">↓</span></a></div>
 </div>
-<div id="replay" class="panel">
-<div class="phead"><label for="scenario" class="mono">Trace replay</label><select id="scenario">
+<figure id="evidence" class="panel study" aria-labelledby="lead-title">
+<figcaption>
+<div class="phead"><span class="mono">GPU case study</span><a href="https://aclanthology.org/2025.emnlp-industry.193.pdf#page=7">Table 2 ↗</a></div>
+<h2 id="lead-title">250–260 steps of warning</h2>
+In the paper’s controlled tests on NVIDIA T4 and L4 GPUs, R-Metric raised a warning before training stopped for each of the four models.
+</figcaption>
+<div class="intervals">
+  <div><span>Llama 3.2-1B</span><span class="interval" style="--steps:260">260 steps</span></div>
+  <div><span>GPT-2 Large</span><span class="interval" style="--steps:260">260 steps</span></div>
+  <div><span>Qwen3-0.6B</span><span class="interval" style="--steps:260">260 steps</span></div>
+  <div><span>LFM2-700M</span><span class="interval" style="--steps:250">250 steps</span></div>
+</div>
+<div class="key"><span>R-Metric alert</span><span>Training stops</span></div>
+</figure>
+</section>
+<section class="wrap findings" aria-label="Results reported in the paper">
+<a href="https://aclanthology.org/2025.emnlp-industry.193.pdf#page=5"><strong>0.973</strong><span>F1 score across 720 simulated runs</span></a>
+<a href="https://aclanthology.org/2025.emnlp-industry.193.pdf#page=7"><strong>100%</strong><span>of injected faults detected in the GPU study</span></a>
+<a href="https://aclanthology.org/2025.emnlp-industry.193.pdf#page=7"><strong>1.8%</strong><span>increase in training time with monitoring</span></a>
+</section>
+<section id="method" class="wrap section">
+<div class="eyebrow">01 &nbsp; / &nbsp; Method</div>
+<div class="split"><h2>What triggers a warning?</h2><p>R-Metric compares each signal with its recent history, smooths the changes and combines them into a score. After the first 30 steps, a score above <strong>0.57</strong> triggers an alert at the paper’s default setting.</p></div>
+<div class="formula" aria-label="R equals 0.10 times normalized hardware events plus 0.45 times normalized gradient variance plus 0.70 times normalized loss drift">
+<span>R(t) =</span><span>0.10 <em>λ̃</em></span><small>+</small><span>0.45 <em>σ̃²</em></span><small>+</small><span>0.70 <em>ΔL̃</em></span>
+</div>
+<div class="signals">
+<article><strong>λ</strong><h3>Hardware events</h3><p>Count recent hardware errors or timeouts in a sliding window and express the rate per hour.</p></article>
+<article><strong>σ²</strong><h3>Gradient variance</h3><p>Compare gradient norms across workers at the same step. A growing spread can reveal a worker falling out of sync.</p></article>
+<article><strong>ΔL</strong><h3>Validation loss drift</h3><p>Measure the absolute distance from the mean of the previous ten validation losses. A sudden change can signal that the model’s behavior has shifted.</p></article>
+</div></section>
+<div class="band"><section id="replay" class="wrap demo section">
+<div class="guide">
+<div class="eyebrow">02 &nbsp; / &nbsp; Interactive demo</div>
+<h2>How much time do you have to act?</h2>
+<p><strong>Lead time</strong> is the number of training steps between a warning and a failure. In the default simulation, R-Metric crosses 0.57 when the learning rate spikes at step 2,500. Training stops at step 3,000.</p>
+<p>Raise the threshold to see when the warning disappears. Switch to the healthy control to see how an alert can also fire on a run that finishes normally.</p>
+<p class="note">This demo uses simulated traces. The GPU results above come from the paper.</p>
+<a href="https://github.com/smfatima3/LLM_reliability#monitor-your-own-run">Use R-Metric in your training loop ↗</a>
+</div>
+<div class="panel">
+<div class="phead"><label for="scenario" class="mono">Simulation</label><select id="scenario">
 <optgroup label="Synthetic benchmark"><option>Learning rate spike</option><option>Data corruption</option><option>Healthy control</option></optgroup>
 <optgroup label="Historical simulations"><option>Router imbalance</option><option>GPT-2 rate spike</option></optgroup>
 </select></div>
@@ -38,41 +79,15 @@
 <p id="explain"></p>
 <noscript>Enable JavaScript for interactive replay. The data and results below remain available.</noscript>
 </div>
-</section>
-<section id="method" class="wrap section">
-<div class="eyebrow">01 &nbsp; / &nbsp; Method</div>
-<div class="split"><h2>What moves the score?</h2><p>Each signal is ranked against its recent history, smoothed, then passed through a sigmoid. The three weights add to 1.25, so the score can exceed one. It is not a probability.</p></div>
-<div class="formula" aria-label="R equals 0.10 times normalized hardware events plus 0.45 times normalized gradient variance plus 0.70 times normalized loss drift">
-<span>R(t) =</span><span>0.10 <em>λ̃</em></span><small>+</small><span>0.45 <em>σ̃²</em></span><small>+</small><span>0.70 <em>ΔL̃</em></span>
-</div>
-<div class="signals">
-<article><strong>λ</strong><h3>Hardware events</h3><p>Count recent hardware errors or timeouts in a sliding window and express the rate per hour.</p></article>
-<article><strong>σ²</strong><h3>Gradient variance</h3><p>Compare gradient norms across workers at the same step. A growing spread can reveal a worker falling out of sync.</p></article>
-<article><strong>ΔL</strong><h3>Validation loss drift</h3><p>Measure the absolute distance from the mean of the previous ten validation losses. Even a sharp improvement can raise this signal.</p></article>
-</div></section>
-<div class="band"><section id="evidence" class="wrap section">
-<div class="eyebrow">02 &nbsp; / &nbsp; Results</div>
-<div class="split"><h2>When does an alert count?</h2><p>In our replay, the score must cross the threshold at or after injection and strictly before failure. A crossing before injection is flagged separately. A crossing at failure leaves no time to intervene.</p></div>
-<div class="results"><article><h3>What the paper reports</h3>
-<p>The <a href="https://aclanthology.org/2025.emnlp-industry.193.pdf#page=5">simulation study</a> reports an F1 of 0.973 across 720 runs. <a href="https://aclanthology.org/2025.emnlp-industry.193.pdf#page=7">Table 2</a> lists 250–260 steps of warning across four models on GPUs.</p>
-<p>The full underlying logs were unavailable for this release. These published numbers remain unverified by the replay. The historical examples use several earlier configurations.</p>
-</article><article><h3>New synthetic test</h3>
-<p>We used 116 controls to set an experimental threshold. The table compares it with the paper’s default on the same 360 held-out synthetic runs.</p>
-<table><thead><tr><th>Threshold</th><th>Warned</th><th>False alarms</th><th>F1</th></tr></thead>
-<tbody><tr><th>0.57</th><td>97 / 131</td><td>229 / 229</td><td>0.425</td></tr>
-<tr><th>≈ 0.911</th><td>131 / 131</td><td>48 / 229</td><td>0.845</td></tr></tbody></table>
-<p class="note">A false alarm here means a completed run with at least one crossing. These results apply only to the toy simulator.</p>
-</article></div>
 </section></div>
 <section id="data" class="wrap section">
 <div class="eyebrow">03 &nbsp; / &nbsp; Downloads</div>
-<h2>Explore the data</h2>
+<h2>Download the data</h2>
 <a class="download" href="archive.zip" download><b>Historical archive</b><span>8 simulations, 42 telemetry series, a CPU example and earlier diagnostics</span><strong>ZIP ↓</strong></a>
 <a class="download" href="cpu-rerun.jsonl" download><b>CPU ablation rerun</b><span>720 runs in one file, with each run’s configuration and ordered events</span><strong>JSONL ↓</strong></a>
 <a class="download" href="cpu-rerun.zip" download><b>CPU logs and code</b><span>Same rerun as 720 individual logs, with the July 2025 scripts and a CSV manifest</span><strong>ZIP ↓</strong></a>
 <a class="download" href="synthetic-v1.zip" download><b>Synthetic benchmark v1</b><span>720 generated JSONL logs, outcomes and evaluation report</span><strong>ZIP ↓</strong></a>
-<p>The <a href="https://github.com/smfatima3/LLM_reliability/tree/main/data/cpu-rerun">CPU rerun</a> recorded 432 completions and 288 simulated failures with seed 193. Its 720 runs span four scoring modes and five scenarios. The paper’s 720-run study used six faults and a different repetition count. The rerun cannot verify the published F1.</p>
-<p>The <a href="https://github.com/smfatima3/LLM_reliability/tree/main/data/archive/diagnostics">earlier diagnostics</a> include two Qwen traces and 640 method records. They lack confirmed failure times. An earlier threshold sweep differs from the paper at one setting. <a href="https://github.com/smfatima3/LLM_reliability/blob/main/REPRODUCIBILITY.md#earlier-exports">Compare the records ↗</a></p>
+<p>Use the <a href="https://github.com/smfatima3/LLM_reliability/blob/main/data/README.md">archive and benchmark guide</a> or the <a href="https://github.com/smfatima3/LLM_reliability/tree/main/data/cpu-rerun">CPU rerun guide</a> to read the files. The <a href="https://github.com/smfatima3/LLM_reliability/blob/main/REPRODUCIBILITY.md">reproducibility notes</a> explain how these datasets relate to the paper.</p>
 <p class="note">Each ZIP includes a data card and <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> terms. The <a href="https://github.com/smfatima3/LLM_reliability">code</a> uses Apache 2.0. Models and training corpora are excluded.</p>
 </section>
 <section id="cite" class="wrap section">

@@ -55,6 +55,17 @@ Two additional Qwen traces have 39 observations each. The Qwen2 trace has zero g
 
 The six main scenarios use explicit, simplified response curves. They are illustrative. They do not implement all hardware and distributed faults described in Appendix F. The [results JSON](data/synthetic/report.json) includes cases where simple baselines outperform the default R-Metric. The holdout comparison is an exploratory calibration exercise. Any decision to use it for live alerts would need testing on independent operational traces.
 
+## Synthetic benchmark
+
+The reference simulator generates 3 model labels × 6 scenarios × 40 repetitions. These are synthetic response curves for testing the implementation. The following scores describe this generator alone.
+
+| Synthetic test split only | Warned / failures | False alarms / completed | F1 |
+| --- | ---: | ---: | ---: |
+| Default threshold 0.57 | 97 / 131 | 229 / 229 | 0.425 |
+| Exploratory threshold ≈ 0.911 | 131 / 131 | 48 / 229 | 0.845 |
+
+The experimental threshold is the 95th percentile of peak scores on 116 separate no-injection controls. Both rows use the same 360 held-out runs. The other half was used for development. This comparison is specific to the generator. The [full report](data/synthetic/report.json) includes simple baselines and single-signal results. The [per-run CSV](data/synthetic/runs.csv) includes the split, seed index, failure label and alert timing.
+
 ## Evidence required for a full replication
 
 A complete study archive would need per-run IDs, configuration and seeds, raw time series, evidence of actual injection, independent fault or terminal labels, controls and the validation/test assignment. For the hardware results, device configuration, measured step durations and paired timing runs would also be needed. Keep these separate from the synthetic files. Preserve existing raw scores when comparing a later implementation.
