@@ -9,6 +9,7 @@ import zipfile
 from pathlib import Path
 
 from .benchmark import benchmark
+from . import cpu_rerun
 from .evaluation import ROOT, load_runs, evaluate, write_csv, parse_log
 from .metric import ReliabilityMonitor
 from .historical import validate as validate_diagnostics
@@ -92,7 +93,7 @@ def archived_rows():
 def inventory():
     paths = [p for directory in (DATA, ROOT / "JSONL", ROOT / "results")
              for p in directory.rglob("*") if p.is_file() and p != CHECKS]
-    paths.extend([PACK, SITE / "archive.zip", SITE / "traces.js"])
+    paths.extend([PACK, SITE / "archive.zip", SITE / "traces.js", cpu_rerun.PACK, cpu_rerun.MERGED])
     return "".join(f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.relative_to(ROOT).as_posix()}\n"
                    for p in sorted(paths, key=lambda p: p.relative_to(ROOT).as_posix()))
 
@@ -117,6 +118,7 @@ def build(logdir):
 
 def verify():
     validate(CHECKS.read_text(encoding="utf8") == inventory(), "data inventory has changed")
+    cpu_rerun.verify()
     validate_archive()
     with tempfile.TemporaryDirectory() as td:
         directory = Path(td)
@@ -148,7 +150,8 @@ def verify():
         validate(math.isclose(report["control_p95_threshold"], expected["control_p95_threshold"]),
                  "calibration discrepancy")
         validate(traces(directory) == (SITE / "traces.js").read_text(encoding="utf8"), "page data")
-    print("Verified checksums, 8 historical simulations, 42 telemetry series, historical diagnostics, 720 synthetic runs and page data.")
+    print("Verified checksums, 8 historical simulations, 42 telemetry series, historical diagnostics, "
+          "720 CPU ablation runs, 720 synthetic benchmark runs and page data.")
 
 
 if __name__ == "__main__":

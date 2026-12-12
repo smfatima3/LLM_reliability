@@ -68,7 +68,10 @@
 <div class="eyebrow">03 &nbsp; / &nbsp; Downloads</div>
 <h2>Explore the data</h2>
 <a class="download" href="archive.zip" download><b>Historical archive</b><span>8 simulations, 42 telemetry series, a CPU example and earlier diagnostics</span><strong>ZIP ↓</strong></a>
+<a class="download" href="cpu-rerun.jsonl" download><b>CPU ablation rerun</b><span>720 runs in one file, with each run’s configuration and ordered events</span><strong>JSONL ↓</strong></a>
+<a class="download" href="cpu-rerun.zip" download><b>CPU logs and code</b><span>Same rerun as 720 individual logs, with the July 2025 scripts and a CSV manifest</span><strong>ZIP ↓</strong></a>
 <a class="download" href="synthetic-v1.zip" download><b>Synthetic benchmark v1</b><span>720 generated JSONL logs, outcomes and evaluation report</span><strong>ZIP ↓</strong></a>
+<p>The <a href="https://github.com/smfatima3/LLM_reliability/tree/main/data/cpu-rerun">CPU rerun</a> recorded 432 completions and 288 simulated failures with seed 193. Its 720 runs span four scoring modes and five scenarios. The paper’s 720-run study used six faults and a different repetition count. The rerun cannot verify the published F1.</p>
 <p>The <a href="https://github.com/smfatima3/LLM_reliability/tree/main/data/archive/diagnostics">earlier diagnostics</a> include two Qwen traces and 640 method records. They lack confirmed failure times. An earlier threshold sweep differs from the paper at one setting. <a href="https://github.com/smfatima3/LLM_reliability/blob/main/REPRODUCIBILITY.md#earlier-exports">Compare the records ↗</a></p>
 <p class="note">Each ZIP includes a data card and <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> terms. The <a href="https://github.com/smfatima3/LLM_reliability">code</a> uses Apache 2.0. Models and training corpora are excluded.</p>
 </section>

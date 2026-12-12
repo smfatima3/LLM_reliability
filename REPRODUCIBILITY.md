@@ -6,6 +6,7 @@ The [paper](https://aclanthology.org/2025.emnlp-industry.193.pdf) describes a tr
 | --- | --- | --- |
 | Does the implementation follow the published score? | [Monitor](main_scripts/metric.py), [tests](tests/test_reliability.py) and 32,053 synthetic evaluations with worker norms and event flags | Initialization and time units require explicit conventions. |
 | Can earlier examples be replayed? | [Eight simulations](data/archive/outcomes.csv) have terminal events. | They use different weights and scenarios. Pooling them would not estimate study accuracy. |
+| Can the earlier ablation code run again? | [720 CPU runs](data/cpu-rerun) from commit `233ba7f` match across two executions with seed 193. | The study design and scoring code differ from Section 4.1 and Section 3 of the paper. |
 | Can recorded telemetry be checked? | [42 traces](data/archive/runs.csv) have finite components and R values that match their saved weights. | No verified crash time, complete worker gradients or independent hardware provenance. |
 | Can the published simulation F1 or GPU lead times be independently recovered? | The published tables are available in the paper. | The full corresponding raw runs, seeds and original split are unavailable here. |
 
@@ -16,6 +17,12 @@ The original [GitHub commit](https://github.com/smfatima3/LLM_reliability/tree/5
 Five additional historical simulations are available. The GPT-2 learning-rate spike is particularly useful for testing timing. Its first crossing at step 300 precedes the intervention. A new crossing at 2,500 precedes the recorded failure at 2,526 by 26 steps. Taking the last metrics row as the crash or taking the first alert regardless of onset gives a different and misleading answer.
 
 Of 42 telemetry series with no confirmed crash, 36 record an initial alert. Every one of those initial alerts precedes the scheduled injection. We retain their measured scores and do not carry over the old lead-time labels. A separate CPU log shows that the requested model failed to load and the experiment used GPT-2. The old CPU figures and earlier instructions remain available in the linked base commit.
+
+## CPU ablation rerun
+
+The [July 2025 runner](https://github.com/smfatima3/LLM_reliability/blob/233ba7f22867b178d9387166693487a6ea9d4dd8/run_ablation_studies.py) assigns 180 runs to each of four metric modes. Every mode records 108 completions and 72 simulated failures. The [manifest](data/cpu-rerun/manifest.csv) lists the 720 individual outcomes. Only the gradient explosion and learning-rate spike scenarios activate instability. The two MoE scenarios have no effect and the hardware-only score stays zero.
+
+The paper describes 40 repetitions per model and fault. This runner uses 12 per model, scenario and mode. Only 180 of the 720 logs use `FULL_METRIC`, which combines two min–max normalized signals. The original random state is unknown. A new batch seed makes these runs repeatable. See the [CPU data card](data/cpu-rerun) for the exact scripts, verification commands and event format.
 
 ## Earlier exports
 

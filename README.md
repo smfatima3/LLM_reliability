@@ -6,7 +6,7 @@
 
 R-Metric combines hardware events, gradient variance across workers and validation loss drift into a training-time score. This repository lets you monitor a stream of measurements, replay saved alerts and test how the alert threshold changes the number of missed failures and false alarms.
 
-**Release scope.** This is a reference implementation with a partial historical archive and a new synthetic benchmark. The original 720 simulation logs and the complete GPU study supporting the paper’s headline results were not recovered. The new simulations test the code. They cannot establish the paper’s reported accuracy.
+**Release scope.** This repository includes a reference implementation, selected historical records, a [720-run CPU rerun](data/cpu-rerun) of an earlier ablation experiment and a separate synthetic benchmark. The paper’s original simulation logs and complete GPU study remain unavailable. Neither new dataset establishes the paper’s reported accuracy.
 
 ## Try it in two minutes
 
@@ -19,7 +19,7 @@ python run_experiments.py --output runs/demo
 python -m main_scripts.evaluation runs/demo --csv runs/demo.csv
 ```
 
-The first command runs the tests and skips the tiny-model check if optional packages are absent. The verifier checks file hashes, replays the eight historical simulations and recomputes scores and results for 720 generated runs. The demo creates 18 new JSONL files. Use a fresh output folder for each run to keep experiments separate.
+The first command runs the tests and skips the tiny-model check if optional packages are absent. The verifier checks file hashes, replays eight historical simulations, validates all 720 CPU ablation logs and recomputes scores and results for the separate 720-run synthetic benchmark. The demo creates 18 new JSONL files. Use a fresh output folder for each run to keep experiments separate.
 
 **Explore the interactive page.** Open [docs/index.html](docs/index.html) locally or serve it with `python -m http.server 8000 --bind 127.0.0.1 --directory docs`, then visit [localhost:8000](http://127.0.0.1:8000/). Select a trace, move the threshold or use the arrow keys on the chart. On the default synthetic trace a warning at step 2,500 precedes failure at step 3,000. An earlier alert is shown separately. Try the healthy control or the archived router fault to see a false alarm or a same-step failure.
 
@@ -28,11 +28,14 @@ The first command runs the tests and skips the tiny-model check if optional pack
 | Download | Contents | Appropriate use |
 | --- | --- | --- |
 | [Historical archive](https://smfatima3.github.io/LLM_reliability/archive.zip) | 8 simulation logs, 1,221 measurements across 42 case-study and scaling traces, plus a separate CPU example | Inspect earlier experiments, validate recorded scores and replay labeled examples |
+| CPU ablation rerun · [JSONL](https://smfatima3.github.io/LLM_reliability/cpu-rerun.jsonl) · [ZIP](https://smfatima3.github.io/LLM_reliability/cpu-rerun.zip) | 720 runs in one file or 720 individual logs with the pinned scripts and manifest | Inspect four scoring modes in the July 2025 simulator |
 | [Synthetic benchmark v1](https://smfatima3.github.io/LLM_reliability/synthetic-v1.zip) | 720 newly generated event logs, per-run CSV and evaluation JSON | Test scoring, alert timing, baseline comparisons and calibration locally |
+
+**CPU rerun.** With a new batch seed of 193, the recovered runner produced 432 simulated completions and 288 simulated failures across 28,800 measurements. Its 720 runs cover 4 modes × 3 model labels × 5 scenarios × 12 repetitions. [Section 4.1](https://aclanthology.org/2025.emnlp-industry.193.pdf#page=4) describes 3 models × 6 faults × 40 repetitions. Use `python -m main_scripts.cpu_rerun` to check the files. See the [CPU data card](data/cpu-rerun) for the JSONL schema, rerun command and simulator limitations.
 
 The archive also includes [two earlier Qwen traces, 640 method records and a threshold sweep](data/archive/diagnostics). These diagnostics have no independent terminal failure labels. Six rows of the historical sweep match Table 6 in the paper. The 0.986 row at threshold 0.55 in the earlier export appears at 0.57 in the publication. See the [comparison notes](REPRODUCIBILITY.md#earlier-exports).
 
-Both downloads include a data card and CC BY 4.0 terms. The [source manifest](data/archive/sources.csv) records the original file hashes for the newly curated archive. The [checksum list](data/SHA256SUMS) covers packaged data. The 42 telemetry traces lack a documented terminal failure. They carry **no inferred lead times**. See the [data card](data/README.md) for signal definitions, selection criteria and known limitations.
+Each ZIP includes a data card and CC BY 4.0 terms. The [source manifest](data/archive/sources.csv) records the original file hashes for the newly curated archive. The [checksum list](data/SHA256SUMS) covers packaged data. The 42 telemetry traces lack a documented terminal failure. They carry **no inferred lead times**. See the [archive and benchmark data card](data/README.md) for signal definitions, selection criteria and known limitations.
 
 ## Monitor your own run
 
