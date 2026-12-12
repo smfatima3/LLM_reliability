@@ -14,7 +14,7 @@
 <a class="skip" href="#replay">Skip to replay</a>
 <header><nav class="wrap">
 <a class="brand" href="#top"><svg width="44" height="31" viewBox="0 0 44 31" aria-hidden="true"><path d="M1 17h8l4-9 7 20L27 3l5 14h11" fill="none" stroke="currentColor" stroke-width="3.8" stroke-linejoin="round"/></svg> R-Metric</a>
-<div class="links"><a href="#evidence">Results</a><a href="#method">Method</a><a href="#replay">Demo</a><a href="#data">Data</a><a href="#cite">Cite</a></div>
+<div class="links"><a href="#evidence">Results</a><a href="#install">Install</a><a href="#method">Method</a><a href="#replay">Demo</a><a href="#data">Data</a><a href="#cite">Cite</a></div>
 <a class="repo" href="https://github.com/smfatima3/LLM_reliability">GitHub <span aria-hidden="true">↗</span></a>
 </nav></header>
 <main id="top">
@@ -46,6 +46,28 @@ In the paper’s controlled tests on NVIDIA T4 and L4 GPUs, R-Metric raised a wa
 <a href="https://aclanthology.org/2025.emnlp-industry.193.pdf#page=5"><strong>0.973</strong><span>F1 score across 720 simulated runs</span></a>
 <a href="https://aclanthology.org/2025.emnlp-industry.193.pdf#page=7"><strong>100%</strong><span>of injected faults detected in the GPU study</span></a>
 <a href="https://aclanthology.org/2025.emnlp-industry.193.pdf#page=7"><strong>1.8%</strong><span>increase in training time with monitoring</span></a>
+</section>
+<section id="install" class="wrap section setup">
+<div class="guide">
+<div class="eyebrow">Python library &nbsp; / &nbsp; v0.1.0</div>
+<h2>Monitor your run</h2>
+<p>Get a warning in your training logs when the score crosses the threshold. R-Metric leaves the training loop under your control.</p>
+<p class="note">Start with validation loss. Connect worker gradient norms and hardware events to use all three signals.</p>
+<a href="https://github.com/smfatima3/LLM_reliability/blob/main/LIBRARY.md">Read the library guide ↗</a>
+</div>
+<div class="panel quickstart">
+<div class="phead"><label for="framework" class="mono">Python 3.10+</label><select id="framework"><option value="trainer">Hugging Face Trainer</option><option value="torch">PyTorch loop</option></select></div>
+<div class="command"><span>Install from GitHub</span><button type="button" data-copy="pip" aria-label="Copy installation command">Copy</button></div>
+<pre><code id="pip">python -m pip install "rmetric-llm[trainer] @ https://github.com/smfatima3/LLM_reliability/releases/download/v0.1.0/rmetric_llm-0.1.0-py3-none-any.whl"</code></pre>
+<div class="command"><span>Use in Python</span><button type="button" data-copy="snippet" aria-label="Copy Python snippet">Copy</button></div>
+<pre><code id="snippet">from rmetric import ReliabilityCallback
+
+trainer.add_callback(
+    ReliabilityCallback(threshold=0.57)
+)
+trainer.train()</code></pre>
+<p id="setup-help" aria-live="polite">Use a Trainer with a labeled eval_dataset and scheduled evaluations. Each evaluation must return eval_loss.</p>
+</div>
 </section>
 <section id="method" class="wrap section">
 <div class="eyebrow">01 &nbsp; / &nbsp; Method</div>
@@ -114,4 +136,5 @@ In the paper’s controlled tests on NVIDIA T4 and L4 GPUs, R-Metric raised a wa
     ISBN = "979-8-89176-333-3"
 }
 </script>
+<script src="quickstart.js"></script>
 </body></html>

@@ -8,4 +8,5 @@ experiment_logs/
 case_study_results/
 runs/
 build/
+dist/
 *.egg-info/

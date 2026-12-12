@@ -4,7 +4,48 @@
 
 **Maryam Fatima · EMNLP 2025 Industry Track**
 
-[Paper (PDF)](https://aclanthology.org/2025.emnlp-industry.193.pdf) · [Project page](https://smfatima3.github.io/LLM_reliability/) · [Interactive demo](https://smfatima3.github.io/LLM_reliability/#replay) · [Download data](#download-data) · [BibTeX](docs/citation.bib)
+[Paper (PDF)](https://aclanthology.org/2025.emnlp-industry.193.pdf) · [Project page](https://smfatima3.github.io/LLM_reliability/) · [Library guide](LIBRARY.md) · [Interactive demo](https://smfatima3.github.io/LLM_reliability/#replay) · [Download data](#download-data) · [BibTeX](docs/citation.bib)
+
+## Monitor your own run
+
+Install [R-Metric 0.1.0](https://github.com/smfatima3/LLM_reliability/releases/tag/v0.1.0) from GitHub with Python 3.10 or newer.
+
+```sh
+python -m pip install "rmetric-llm[trainer] @ https://github.com/smfatima3/LLM_reliability/releases/download/v0.1.0/rmetric_llm-0.1.0-py3-none-any.whl"
+```
+
+### Hugging Face Trainer
+
+Use an existing `Trainer` with a labeled `eval_dataset` and scheduled evaluations, for example `eval_strategy="steps", eval_steps=50`. The callback reads `eval_loss` and logs a warning when an alert starts. You retain control of training.
+
+```python
+from rmetric import ReliabilityCallback
+
+trainer.add_callback(ReliabilityCallback(threshold=0.57))
+trainer.train()
+```
+
+### PyTorch or a custom loop
+
+If you already have PyTorch, install just the [core wheel](https://github.com/smfatima3/LLM_reliability/releases/download/v0.1.0/rmetric_llm-0.1.0-py3-none-any.whl). It has no third-party dependencies.
+
+```sh
+python -m pip install https://github.com/smfatima3/LLM_reliability/releases/download/v0.1.0/rmetric_llm-0.1.0-py3-none-any.whl
+```
+
+```python
+from rmetric import TrainingMonitor
+
+monitor = TrainingMonitor(log_path="runs/job-01/rmetric.jsonl")
+# At each validation step in your training loop
+sample = monitor.observe(step, validation_loss)
+if sample["new_alert"]:
+    print("Inspect training at step", step, sample["reason"])
+```
+
+Both integrations start with validation loss drift. Supply per-worker gradient norms collected before synchronization and report hardware events to use all three signals. Missing or zero-valued signals contribute zero in live monitoring. Check false alarms on healthy runs before choosing a threshold for your setup.
+
+See the [library guide](LIBRARY.md) for the full API, optional signals and notification hooks. Try the offline [Trainer](examples/trainer_cpu.py) and [two-worker PyTorch](examples/pytorch_cpu.py) examples with synthetic data.
 
 ## How early was the warning?
 
@@ -18,12 +59,12 @@ In the paper’s controlled experiments on NVIDIA T4 and L4 GPUs, R-Metric raise
 
 [Try the interactive demo](https://smfatima3.github.io/LLM_reliability/#replay). In the simulated learning rate spike, the score crosses the threshold when the fault begins at step 2,500. Training stops at step 3,000. Raise the threshold to see how the warning changes, then switch to the healthy control to explore false alarms.
 
-## Monitor your own run
+## Reproduce the reference score
 
-Run this example from the repository root with Python 3.10 or newer. The monitor uses only the standard library. The sample values illustrate a worker’s gradient norm rising sharply as validation loss increases.
+The reference API preserves the paper’s inclusive percentile ranking, including ties at zero. Supply complete observations and timestamps. This example shows a worker’s gradient norm rising sharply as validation loss increases.
 
 ```python
-from main_scripts.metric import ReliabilityMonitor
+from rmetric import ReliabilityMonitor
 
 monitor = ReliabilityMonitor()
 samples = [
@@ -56,7 +97,7 @@ By default, `alert` is true when `step > 30` and `R > 0.57`. Check the underlyin
 
 Following [Sections 3.2–3.3 of the paper](https://aclanthology.org/2025.emnlp-industry.193.pdf#page=4), each signal is ranked against up to 100 previous observations using ≤, exponentially smoothed with α = 0.3, then transformed by `sigmoid(4 × (s − 0.5))`. R is the sum of the three weighted normalized signals. **R may exceed 1.** Treat it as a score, never a calibrated probability.
 
-See [hyperparameters.json](main_scripts/hyperparameters.json) for the defaults and [the method notes](REPRODUCIBILITY.md#reference-implementation-choices) for how the monitor handles startup and ties.
+See [hyperparameters.json](rmetric/hyperparameters.json) for the defaults and [the method notes](REPRODUCIBILITY.md#reference-implementation-choices) for how the monitor handles startup and ties.
 
 ## Download data
 

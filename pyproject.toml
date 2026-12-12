@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rmetric-llm"
+version = "0.1.0"
+description = "Early warnings for language model training with R-Metric"
+readme = "LIBRARY.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{name = "Maryam Fatima"}]
+keywords = ["llm", "monitoring", "pytorch", "transformers", "training"]
+
+[project.optional-dependencies]
+torch = ["torch>=2.2"]
+trainer = ["torch>=2.2", "transformers>=4.51,<5", "accelerate>=1.1,<2"]
+
+[project.urls]
+Homepage = "https://smfatima3.github.io/LLM_reliability/"
+Repository = "https://github.com/smfatima3/LLM_reliability"
+Paper = "https://aclanthology.org/2025.emnlp-industry.193/"
+
+[tool.setuptools]
+packages = ["rmetric"]
+
+[tool.setuptools.package-data]
+rmetric = ["hyperparameters.json"]

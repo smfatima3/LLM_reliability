@@ -76,7 +76,7 @@ nav a,.actions a,.download,footer a {
   border-radius: 6px;
   padding: 8px 17px;
 }
-.hero,.demo {
+.hero,.demo,.setup {
   display: grid;
   grid-template-columns: 0.92fr 1.08fr;
   gap: 5%;
@@ -466,6 +466,31 @@ p strong {
   font-size: 15px;
   font-weight: 600;
 }
+.setup {
+  grid-template-columns: minmax(0, 0.83fr) minmax(0, 1.17fr);
+}
+.quickstart pre {
+  font: 14px/1.55 Consolas, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: #0c2622;
+  padding: 13px 15px;
+  margin: 0;
+  border-radius: 6px;
+}
+.command {
+  margin: 12px 0 5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+}
+#setup-help {
+  margin: 16px 0 0;
+  color: #c8d9d0;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
 @media(max-width:1040px) {
   .findings a {
     gap: 12px;
@@ -511,7 +536,7 @@ p strong {
   .wrap {
     width: min(90%,680px);
   }
-  .hero,.demo,.split,.signals {
+  .hero,.demo,.setup,.split,.signals {
     grid-template-columns: 1fr;
     gap: 24px;
   }
@@ -598,8 +623,13 @@ p strong {
   .links {
     order: 3;
     width: 100%;
+    gap: 4px;
     justify-content: space-between;
     font-size: 14px;
+  }
+  .quickstart pre {
+    font-size: 12px;
+    padding: 12px;
   }
   .repo {
     font-size: 14px;
@@ -687,6 +717,9 @@ p strong {
   }
 }
 @media(max-width:359px) {
+  .links {
+    font-size: 13px;
+  }
   #outcome {
     font-size: 22px;
   }
