@@ -6,6 +6,12 @@
 
 [Paper (PDF)](https://aclanthology.org/2025.emnlp-industry.193.pdf) · [Project page](https://smfatima3.github.io/LLM_reliability/) · [Library guide](LIBRARY.md) · [Interactive demo](https://smfatima3.github.io/LLM_reliability/#replay) · [Download data](#download-data) · [BibTeX](docs/citation.bib)
 
+## Test the package on math training
+
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/smfatima3/LLM_reliability/blob/main/notebooks/rmetric_math.ipynb) · [Notebook with outputs](notebooks/rmetric_math.ipynb) · [CPU traces and results](data/math-cpu)
+
+Run the notebook on CPU to compare matched training runs with and without a learning rate increase. It measures warning time against a separate training loss guard and counts false alarms on healthy runs. An optional CUDA section uses a math instructor model to generate checked examples for Qwen2.5-3B adapter training. Both model downloads are off by default.
+
 ## Monitor your own run
 
 Install [R-Metric 0.1.0](https://github.com/smfatima3/LLM_reliability/releases/tag/v0.1.0) from GitHub with Python 3.10 or newer.
